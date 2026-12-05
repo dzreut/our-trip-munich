@@ -1552,6 +1552,7 @@ ${st.msg?`<p class="sub">${esc(st.msg)}</p>`:''}
 <p class="lock">ניתוק לא מוחק כלום: מה שיש במכשיר נשאר בו, ומה שיש במשפחה נשאר אצל השאר.</p>`}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync]');if(!b||st.busy)return;const a=b.dataset.sync;st.msg='';
+ const ae=document.activeElement;if(ae&&ae.blur&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))ae.blur();   // the screen does not redraw while a field has focus
  if(a==='create'){const own=norm(document.getElementById('syNew')?.value);
   if(own&&!okCode(own)){st.msg='קוד משלך: 6 עד 12 ספרות או אותיות באנגלית';return ui()}
   st.fam=own||newCode();await connect('join')}
