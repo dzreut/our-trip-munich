@@ -1013,7 +1013,7 @@ return `<div class="h2">הנקודות של ${esc(names(ks))}</div><p class="sub
 const OPS=(a,id,extra='')=>`<span class="ops">${extra}<button data-a="${a}-up" data-id="${id}" aria-label="למעלה">▲</button><button data-a="${a}-edit" data-id="${id}" aria-label="עריכה"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button data-a="${a}-del" data-id="${id}" aria-label="מחיקה" ${ui.adm.confirm===id?'style="background:#ffe3e3;color:#d93a3a;width:auto;padding:0 8px;font-weight:700;font-size:13px"':''}>${ui.adm.confirm===id?'למחוק?':'<svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'}</button></span>`;
 const icPick=(name,list,cur)=>`<div class="icpick" data-pick="${name}">${list.map(k=>`<button type="button" class="${k===cur?'on':''}" data-a="pick" data-k="${k}" aria-label="${k}">${ic(k)}</button>`).join('')}</div>`;
 function adminScreen(){const t=trip(),A=ui.adm,d=t.days[Math.min(A.day,t.days.length-1)];
-const tabs=[['tasks','משימות'],['games','משחקים'],['days','ימים'],['info','מידע'],['hotels','מלונות'],['photo','דף צביעה מתמונה'],['scores','ניקוד'],['trip','טיול'],['sync','סנכרון']];
+const tabs=[['sync','סנכרון'],['tasks','משימות'],['games','משחקים'],['days','ימים'],['info','מידע'],['hotels','מלונות'],['photo','דף צביעה מתמונה'],['scores','ניקוד'],['trip','טיול']];
 let body='';
 if(A.tab==='tasks'){body=`${dayChips('aday',A.day)}<div class="admtop"><h3 style="margin:4px 0">משימות ${esc(d.date)} · ${esc(d.title)}</h3><span class="badge g">${d.tasks.length} משימות</span></div>
 ${d.tasks.map(x=>A.edit===x.id?taskForm(x):`<div class="row"><span class="grip">⋮⋮</span><span class="t">${esc(x.title)}${x.aud!=='all'?`<small>${audLabel(x.aud)}</small>`:''}</span>${OPS('t',x.id,`<span class="badge">+${x.pts}</span>`)}</div>`).join('')}
@@ -1483,8 +1483,8 @@ async function connect(mode){st.busy=true;st.msg='';ui();
   else{first=true;ready=true}
   try{localStorage.setItem(KEY,J({fam:st.fam}))}catch(e){}
   st.state=navigator.onLine?'online':'offline';listen();st.busy=false;ui();return true}
- catch(e){st.busy=false;ready=false;st.state=st.fam&&mode==='resume'?'error':'off';st.err=e.code||e.message||String(e);
-  if(mode!=='resume'){st.fam=null;st.msg=navigator.onLine?'לא הצלחנו להתחבר: '+st.err:'צריך אינטרנט כדי להצטרף בפעם הראשונה'}
+ catch(e){st.busy=false;ready=false;st.err=e.code||e.message||String(e);const net=!navigator.onLine||/fetch|network|unavailable|offline/i.test(st.err);st.state=mode!=='resume'?'off':net?'offline':'error';
+  if(mode!=='resume'){st.fam=null;st.msg=net?'צריך אינטרנט כדי להצטרף בפעם הראשונה':'לא הצלחנו להתחבר ('+String(st.err).slice(0,60)+')'}
   ui();return false}}
 
 function leave(){if(unsub)unsub();unsub=null;ready=false;st.fam=null;st.state='off';st.confirm=false;last=new Map();base={};
@@ -1504,11 +1504,11 @@ function view(esc){
 <label class="f" for="syC">קוד משפחתי</label><input id="syC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="letter-spacing:2px;text-align:center">
 <button class="btn wide" data-sync="join" ${st.busy?'disabled':''} style="margin-top:8px">הצטרפות</button>
 ${st.busy?'<p class="sub">מתחבר…</p>':''}${st.msg?`<p class="lock" style="color:var(--red)">${esc(st.msg)}</p>`:''}`;
- const S2={online:['מחובר ומסונכרן','g'],offline:['אין חיבור עכשיו. השינויים נשמרים ויישלחו כשהחיבור יחזור',''],error:['שגיאה בסנכרון: '+esc(st.err),''],off:['מתחבר…','']}[st.state]||['מתחבר…',''];
+ const S2={online:['מחובר ומסונכרן','g'],offline:['אין חיבור עכשיו. השינויים נשמרים ויישלחו כשהחיבור יחזור',''],error:['שגיאה בסנכרון ('+esc(String(st.err).slice(0,60))+'). ננסה שוב כשהאפליקציה תיפתח מחדש',''],off:['מתחבר…','']}[st.state]||['מתחבר…',''];
  const pend=st.pending&&st.state==='online'?' · שולח שינויים…':'';
  const when=st.last?new Date(st.last).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
  return `<h3 style="margin:4px 0 6px">סנכרון בין המכשירים</h3>
-<div class="row"><span class="t">${S2[0]}${pend}<small>${when?'עדכון אחרון מהשרת: '+when:'עוד לא הייתה תקשורת עם השרת'}</small></span>${S2[1]?'<span class="badge g">פעיל</span>':''}</div>
+<div class="systat" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:${S2[1]?'var(--okbg)':'var(--soft2)'};border:1.5px solid ${S2[1]?'#bfe8cd':'var(--line)'}"><span aria-hidden="true" style="width:12px;height:12px;border-radius:50%;flex:none;background:${S2[1]?'var(--ok)':st.state==='error'?'var(--red)':'var(--gold)'}"></span><span style="overflow-wrap:anywhere"><b>${S2[0]}${pend}</b><br><small style="color:var(--mut)">${when?'עדכון אחרון מהשרת: '+when:'עוד לא הייתה תקשורת עם השרת'}</small></span></div>
 <label class="f">הקוד המשפחתי</label>
 <div dir="ltr" style="font:800 24px/1.3 Rubik,monospace;letter-spacing:3px;text-align:center;background:var(--soft2);border:1.5px solid var(--line);border-radius:14px;padding:12px">${esc(fmt(st.fam))}</div>
 <p class="sub">בכל מכשיר נוסף: אזור אמא ← סנכרון ← להקליד את הקוד. צריך אינטרנט רק בהצטרפות הראשונה. לא לשתף את הקוד מחוץ למשפחה.</p>

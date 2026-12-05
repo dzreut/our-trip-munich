@@ -4,7 +4,7 @@
 
 **An interactive, offline-first family travel companion for a winter trip to Munich, Salzburg & the Bavarian Alps**
 
-Hebrew-first (RTL) · mobile-first · zero dependencies · one HTML file
+Hebrew-first (RTL) · mobile-first · offline-first PWA · family sync across devices
 
 **[▶ Live demo](https://dzreut.github.io/our-trip-munich/)** · [Product spec (Hebrew)](docs/אפיון.md) · [Content appendix (Hebrew)](docs/תוכן.md)
 
@@ -47,7 +47,8 @@ I wanted **one place** that turns each day into something the kids look forward 
 
 ## Technical highlights
 
-- **Zero dependencies, single file.** Vanilla HTML/CSS/JS in one `index.html` (~440 KB including every image as embedded WebP). No build step, no framework, no server.
+- **No build step, no framework, no server of my own.** Vanilla HTML/CSS/JS in one `index.html` (~460 KB including every image as embedded WebP). The only external code is the Firebase SDK, loaded on demand – and only on devices that join family sync.
+- **Offline-first sync between family devices** (Firebase Firestore). State is split into small units – trip meta, each day, each score, each game state, each photo page – so a save writes only what changed and two devices editing different things never overwrite each other. Writes made with no connection queue in Firestore's persistent cache; edits made before sync even loaded are reconciled on startup against a saved baseline (three-way merge, local wins only where the device actually changed something). Task and game scores use deterministic ids (`task-<task>-<kid>`), so two phones marking the same task offline can't double the points. A device that already earned points before joining keeps them: they're re-mapped onto the family's trip by day date and task title and de-duplicated. Access: anonymous auth + a 12-character family code; [security rules](firestore.rules) allow members only and block listing families. Tested with two live clients, including going offline, changing both sides and reconnecting.
 - **Offline-first PWA.** All content, art, games and scoring live in the file; state persists in `localStorage`. A service worker caches the app shell (network-first with a 3 s fallback to cache, so new releases still arrive) and Google Fonts (cache-first), so the app opens with no connection and installs to the home screen.
 - **Versioned data migrations.** The saved state carries a schema version (currently v6). Each release ships an idempotent migration (new route, rewritten tasks, a new prep day, rescaled points…) that upgrades data already on the device **without losing a child's earned points**.
 - **Client-side image processing** for photo → coloring page:
@@ -92,13 +93,14 @@ This project was run like a small product:
 ## Run it
 
 No install needed – open [`index.html`](index.html) in any modern browser, or use the [live demo](https://dzreut.github.io/our-trip-munich/).
-Best viewed on a phone (or the browser's mobile emulation). Progress is saved in the browser on that device. Open it once online and "Add to Home Screen" – after that it opens offline too.
+Best viewed on a phone (or the browser's mobile emulation). Progress is saved on the device, and – once devices join with a family code (parent area → Sync) – shared between them. Open it once online and "Add to Home Screen" – after that it opens offline too.
 
 ```
 our-trip-munich/
 ├── index.html            # the entire app
 ├── sw.js                 # service worker (offline + updates)
 ├── manifest.webmanifest  # install to home screen
+├── firestore.rules       # sync security rules
 ├── icons/
 └── docs/
     ├── אפיון.md          # product spec (Hebrew), with section IDs and changelog
