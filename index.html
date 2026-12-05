@@ -407,6 +407,36 @@ input[type=range]{margin:0;display:block}
 .upl{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;border:2px dashed #c9b8f5;background:var(--soft2);font-weight:700;cursor:pointer}
 .upl .ic{width:40px;height:40px;flex:0 0 40px}
 .phprev{margin-top:14px}
+
+/* TABLET – from 760px the column widens to the screen (up to 1100px), cards and game boards grow,
+   and drawers widen with it. Phones (under 760px) are not affected by anything below. */
+@media (min-width:760px){
+body{font-size:17px}
+.app{max-width:1100px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.banner{height:clamp(220px,24vw,280px);border-radius:30px}
+.btitle h1{font-size:clamp(40px,4.6vw,52px)}
+.banner img.bimg{-webkit-mask-image:linear-gradient(#0000,#000 24%),linear-gradient(to left,#000 70%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 24%),linear-gradient(to left,#000 70%,#0000);mask-composite:intersect}
+.day{width:100px;height:144px}
+.day.on{width:156px}
+.day .di{width:64px;height:64px}
+.task{width:240px;min-height:216px}
+.task .ti{width:74px;height:74px}
+.game.dg{width:164px;min-height:172px}
+.game.dg .gi{width:80px;height:72px}
+.topic{min-height:140px}
+.topic .ti{width:64px;height:64px}
+.nav div{max-width:760px}
+.drawer{max-width:880px}
+.icard{grid-template-columns:minmax(0,1fr) 120px;padding:18px 20px}
+.icard .ill{width:120px;height:120px}
+.gwrap{max-width:780px}
+.maze{width:min(100%,540px)}
+.ttt{width:min(100%,440px)}
+.pz{width:min(100%,480px)}
+.mem{width:min(100%,580px)}
+.colsvg,#codesvg{width:min(100%,600px)}
+.sc svg.av{width:104px;height:104px}
+}
 </style>
 </head>
 <body>

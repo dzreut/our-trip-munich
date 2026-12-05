@@ -4,7 +4,7 @@
 
 **An interactive, offline-first family travel companion for a winter trip to Munich, Salzburg & the Bavarian Alps**
 
-Hebrew-first (RTL) · mobile-first · offline-first PWA · family sync across devices
+Hebrew-first (RTL) · phone & tablet · offline-first PWA · family sync across devices
 
 **[▶ Live demo](https://dzreut.github.io/our-trip-munich/)** · [Product spec (Hebrew)](docs/אפיון.md) · [Content appendix (Hebrew)](docs/תוכן.md)
 
