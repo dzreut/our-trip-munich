@@ -1,8 +1,8 @@
 rules_version = '2';
 // Family sync. Every device signs in anonymously. A device becomes a member of a family by
 // writing its own uid under families/{code}/members – which it can only do if it knows the
-// 12-character code. Only members read or write the family's data. Nothing can be listed
-// across families, so codes cannot be discovered.
+// code (6–12 letters/digits: one the family chose, or a random 12-character one).
+// Only members read or write the family's data. Nothing can be listed across families.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isMember(fam) {
@@ -10,7 +10,8 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/families/$(fam)/members/$(request.auth.uid));
     }
     match /families/{fam}/members/{uid} {
-      allow create, update: if request.auth != null && request.auth.uid == uid && fam.size() == 12;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && fam.size() >= 6 && fam.size() <= 12 && fam.matches('^[A-Z0-9]+$');
       allow get: if request.auth != null && request.auth.uid == uid;
     }
     match /families/{fam}/u/{unit} {

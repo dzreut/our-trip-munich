@@ -1524,17 +1524,19 @@ function leave(){if(unsub)unsub();unsub=null;ready=false;st.fam=null;st.state='o
  try{localStorage.removeItem(KEY);localStorage.removeItem(BKEY)}catch(e){}ui()}
 
 const newCode=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return [...a].map(x=>ABC[x%ABC.length]).join('')};
-const fmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const fmt=c=>c.length===12?c.replace(/(.{4})(?=.)/g,'$1-'):c;
+const okCode=c=>c.length>=6&&c.length<=12&&/^[A-Z0-9]+$/.test(c);   // a chosen code (e.g. 6 digits) or the random 12-character one
 const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function ui(){window.TripApp&&TripApp.refresh()}
 
 function view(esc){
  if(!st.fam)return `<h3 style="margin:4px 0 6px">סנכרון בין המכשירים</h3>
 <p class="sub">כשהסנכרון פעיל, כל מכשיר במשפחה רואה את אותן משימות, נקודות ותוכן. בלי אינטרנט הכל ממשיך לעבוד, והשינויים נשלחים כשהחיבור חוזר.</p>
-<h3 style="margin:16px 0 6px">מכשיר ראשון (של אמא)</h3><p class="sub">יוצר קוד משפחתי ומעלה את מה שיש במכשיר הזה.</p>
-<button class="btn wide" data-sync="create" ${st.busy?'disabled':''}>יצירת קוד משפחתי</button>
+<h3 style="margin:16px 0 6px">מכשיר ראשון (של אמא)</h3><p class="sub">יוצר קוד משפחתי ומעלה את מה שיש במכשיר הזה. אפשר לבחור קוד קל לזכור (6 עד 12 ספרות או אותיות), או להשאיר ריק ולקבל קוד אקראי.</p>
+<label class="f" for="syNew">קוד משלך (לא חובה)</label><input id="syNew" dir="ltr" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="למשל 231216" style="letter-spacing:2px;text-align:center">
+<button class="btn wide" data-sync="create" ${st.busy?'disabled':''} style="margin-top:8px">יצירת קוד משפחתי</button>
 <h3 style="margin:22px 0 6px">מכשיר נוסף</h3><p class="sub">מקלידים את הקוד מהמכשיר של אמא. התוכן מגיע מהמשפחה, והנקודות שכבר נצברו במכשיר הזה נשמרות.</p>
-<label class="f" for="syC">קוד משפחתי</label><input id="syC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="letter-spacing:2px;text-align:center">
+<label class="f" for="syC">קוד משפחתי</label><input id="syC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="הקוד מהמכשיר של אמא" style="letter-spacing:2px;text-align:center">
 <button class="btn wide" data-sync="join" ${st.busy?'disabled':''} style="margin-top:8px">הצטרפות</button>
 ${st.busy?'<p class="sub">מתחבר…</p>':''}${st.msg?`<p class="lock" style="color:var(--red)">${esc(st.msg)}</p>`:''}`;
  const S2={online:['מחובר ומסונכרן','g'],offline:['אין חיבור עכשיו. השינויים נשמרים ויישלחו כשהחיבור יחזור',''],error:['שגיאה בסנכרון ('+esc(String(st.err).slice(0,60))+'). ננסה שוב כשהאפליקציה תיפתח מחדש',''],off:['מתחבר…','']}[st.state]||['מתחבר…',''];
@@ -1550,9 +1552,11 @@ ${st.msg?`<p class="sub">${esc(st.msg)}</p>`:''}
 <p class="lock">ניתוק לא מוחק כלום: מה שיש במכשיר נשאר בו, ומה שיש במשפחה נשאר אצל השאר.</p>`}
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync]');if(!b||st.busy)return;const a=b.dataset.sync;st.msg='';
- if(a==='create'){st.fam=newCode();await connect('create')}
+ if(a==='create'){const own=norm(document.getElementById('syNew')?.value);
+  if(own&&!okCode(own)){st.msg='קוד משלך: 6 עד 12 ספרות או אותיות באנגלית';return ui()}
+  st.fam=own||newCode();await connect('join')}
  else if(a==='join'){const c=norm(document.getElementById('syC')?.value);
-  if(c.length!==12||[...c].some(x=>!ABC.includes(x))){st.msg='הקוד צריך להיות 12 תווים, כמו שמופיע במכשיר של אמא';return ui()}
+  if(!okCode(c)){st.msg='הקוד צריך להיות כמו שמופיע במכשיר של אמא (6 עד 12 תווים)';return ui()}
   st.fam=c;await connect('join')}
  else if(a==='copy'){try{await navigator.clipboard.writeText(fmt(st.fam));st.msg='הקוד הועתק'}catch(_){st.msg='לא הצלחנו להעתיק. אפשר לסמן ולהעתיק ידנית'}ui()}
  else if(a==='leave'){if(!st.confirm){st.confirm=true;return ui()}leave()}});
