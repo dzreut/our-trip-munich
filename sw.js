@@ -1,11 +1,13 @@
 /* Service worker – makes the app open with no connection.
    App shell: network-first with a short timeout, so a new release reaches the phone
    when there is a connection, and the cached copy opens instantly when there is not.
-   Google Fonts: cache-first (they never change for a given URL).
+   Google Fonts and the Firebase SDK: cache-first (a versioned URL never changes), so sync
+   also starts with no connection.
    Bump VERSION on every release that changes a precached file. */
-const VERSION = 'v7-pwa-1';
+const VERSION = 'v7-sync-1';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts-v1';
+const LIBS = 'libs-v1';
 const PRECACHE = [
   './',
   './index.html',
@@ -69,6 +71,10 @@ self.addEventListener('fetch', e => {
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(cacheFirst(req, FONTS));
+    return;
   }
-  // Everything else (maps, external sites, future sync traffic) goes straight to the network.
+  if (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) {
+    e.respondWith(cacheFirst(req, LIBS));
+  }
+  // Everything else (maps, external sites, Firestore traffic) goes straight to the network.
 });

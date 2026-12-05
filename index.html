@@ -919,7 +919,7 @@ let S;
 function load(){try{const r=localStorage.getItem(LS);if(r){const s=JSON.parse(r);if(s&&s.trips&&s.trips.length)return s}}catch(e){}
 const t=seed();return{trips:[t],active:t.id,view:'both'}}
 S=load();if(!S.view)S.view='both';S.trips.forEach(migrate);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}window.TripSync&&TripSync.changed()};
 const trip=()=>S.trips.find(t=>t.id===S.active)||S.trips[0];
 const kids=()=>trip().participants.filter(p=>p.role==='child');
 const players=()=>{const k=kids(),one=k.filter(p=>p.id===S.view);return S.view!=='both'&&one.length?one:k};
@@ -1013,7 +1013,7 @@ return `<div class="h2">הנקודות של ${esc(names(ks))}</div><p class="sub
 const OPS=(a,id,extra='')=>`<span class="ops">${extra}<button data-a="${a}-up" data-id="${id}" aria-label="למעלה">▲</button><button data-a="${a}-edit" data-id="${id}" aria-label="עריכה"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button data-a="${a}-del" data-id="${id}" aria-label="מחיקה" ${ui.adm.confirm===id?'style="background:#ffe3e3;color:#d93a3a;width:auto;padding:0 8px;font-weight:700;font-size:13px"':''}>${ui.adm.confirm===id?'למחוק?':'<svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'}</button></span>`;
 const icPick=(name,list,cur)=>`<div class="icpick" data-pick="${name}">${list.map(k=>`<button type="button" class="${k===cur?'on':''}" data-a="pick" data-k="${k}" aria-label="${k}">${ic(k)}</button>`).join('')}</div>`;
 function adminScreen(){const t=trip(),A=ui.adm,d=t.days[Math.min(A.day,t.days.length-1)];
-const tabs=[['tasks','משימות'],['games','משחקים'],['days','ימים'],['info','מידע'],['hotels','מלונות'],['photo','דף צביעה מתמונה'],['scores','ניקוד'],['trip','טיול']];
+const tabs=[['tasks','משימות'],['games','משחקים'],['days','ימים'],['info','מידע'],['hotels','מלונות'],['photo','דף צביעה מתמונה'],['scores','ניקוד'],['trip','טיול'],['sync','סנכרון']];
 let body='';
 if(A.tab==='tasks'){body=`${dayChips('aday',A.day)}<div class="admtop"><h3 style="margin:4px 0">משימות ${esc(d.date)} · ${esc(d.title)}</h3><span class="badge g">${d.tasks.length} משימות</span></div>
 ${d.tasks.map(x=>A.edit===x.id?taskForm(x):`<div class="row"><span class="grip">⋮⋮</span><span class="t">${esc(x.title)}${x.aud!=='all'?`<small>${audLabel(x.aud)}</small>`:''}</span>${OPS('t',x.id,`<span class="badge">+${x.pts}</span>`)}</div>`).join('')}
@@ -1041,7 +1041,8 @@ else if(A.tab==='scores'){body=`${t.participants.map(p=>`<div class="row"><span 
 else if(A.tab==='trip'){body=`<label class="f" for="tN">שם הטיול</label><input id="tN" value="${esc(t.name)}"><label class="f" for="tD">יעד</label><input id="tD" value="${esc(t.dest)}"><label class="f" for="tY">שנה (לחישוב הימים בשבוע)</label><input id="tY" type="number" value="${esc(t.year)}"><button class="btn wide" data-a="trip-save">שמירה</button>
 <h3 style="margin:22px 0 6px">כל הטיולים</h3>${S.trips.map(x=>`<div class="row"><span class="grip">${x.id===S.active?'●':'○'}</span><span class="t">${esc(x.name)}<small>${esc(x.dest)} · ${x.days.length} ימים</small></span><span class="ops">${x.id!==S.active?`<button class="btn sm ghost" style="width:auto" data-a="trip-go" data-id="${x.id}">מעבר</button>`:'<span class="badge g">פעיל</span>'}</span></div>`).join('')}
 <div class="acts"><button class="btn ghost" data-a="trip-new">+ טיול חדש וריק</button><button class="btn ghost" data-a="trip-dup">שכפול הטיול הנוכחי</button>${S.trips.length>1?`<button class="btn red" data-a="trip-del">${ui.adm.confirm==='tripdel'?'בטוח?':'מחיקת הטיול הנוכחי'}</button>`:''}</div>
-<p class="lock">הכל נשמר בדפדפן של המכשיר הזה ועובד גם בלי אינטרנט אחרי שהעמוד נפתח.</p>`}
+<p class="lock">הכל נשמר במכשיר הזה ועובד גם בלי אינטרנט. לסנכרון עם המכשירים של הילדים: לשונית "סנכרון".</p>`}
+else if(A.tab==='sync'){body=window.TripSync?TripSync.view(esc):'<p class="sub">טוען…</p>'}
 return `${momPanel()}<div class="adm"><div class="admtop"><div><h2>ניהול תוכן</h2><p>משימות, משחקים, ימים, מידע ומלונות</p></div></div>
 <div class="atabs">${tabs.map(([k,n])=>`<button class="${A.tab===k?'on':''}" data-a="atab" data-t="${k}">${n}</button>`).join('')}</div>${body}</div>`}
 function momPanel(){const t=trip(),A=ui.adm,ks=kids();if(!ks.some(k=>k.id===A.pk))A.pk=(ks.find(k=>k.id===S.view)||ks[0])?.id;const pk=P(A.pk),d=curDay();
@@ -1088,7 +1089,7 @@ h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ui.drawer.h=
 function scrollActiveDay(){const el=$('#trDays .day.on');if(el){const tr=$('#trDays');tr.scrollTo({left:el.offsetLeft-tr.clientWidth/2+el.clientWidth/2,behavior:'smooth'})}}
 
 /* ---------- scoring ---------- */
-function addScore(pid,kind,ref,pts,label,day){trip().scores.push({id:uid(),pid,kind,ref,pts,label,day:day||curDay().id,ts:Date.now()});save()}
+function addScore(pid,kind,ref,pts,label,day){trip().scores.push({id:kind==='bonus'?uid():kind+'-'+ref+'-'+pid,pid,kind,ref,pts,label,day:day||curDay().id,ts:Date.now()});save()}
 function toggleTask(id,pid,el){const t=trip(),d=curDay(),x=d.tasks.find(q=>q.id===id),p=P(pid);if(!x||!p)return;
 const ex=t.scores.find(s=>s.kind==='task'&&s.ref===id&&s.pid===pid),key=id+pid;
 if(ex){if(ui.undo===key){t.scores=t.scores.filter(s=>s!==ex);ui.undo=null;save();return flash(`הסימון של ${p.name} בוטל (−${ex.pts})`)}ui.undo=key;setTimeout(()=>{if(ui.undo===key){ui.undo=null;render()}},3000);return render()}
@@ -1366,8 +1367,167 @@ document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.pre
 document.addEventListener('keydown',e=>{if(GM&&GM.g.key==='maze'){const m={ArrowUp:'t',ArrowDown:'b',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m){e.preventDefault();mazeMove(m)}}if(e.key==='Enter'&&e.target.matches?.('.task[data-a]')){e.target.click()}
 if(e.key==='Escape'){if(GM&&ui.screen==='game')closeGame();else if(ui.drawer)closeDrawer();else if(ui.menu){ui.menu=false;render()}}});
 addEventListener('resize',()=>$$('[data-keep]').forEach(dots));
+/* bridge for the sync script: read the state, swap in trips that came from another device */
+let pendR=false;const busyEl=()=>{const a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)};
+window.TripApp={get S(){return S},
+replace(trips){S.trips=trips;if(!S.trips.some(t=>t.id===S.active))S.active=S.trips[0].id;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(busyEl()){pendR=true;return}render()},
+refresh(){if(ui.screen==='admin'&&ui.adm&&ui.adm.tab==='sync'&&!busyEl())render()}};
+document.addEventListener('focusout',()=>{if(pendR)setTimeout(()=>{if(pendR&&!busyEl()){pendR=false;render()}},0)});
 render();requestAnimationFrame(scrollActiveDay);
 }
+</script>
+<script>
+/* ---------- sync between family devices (Firebase Firestore) ----------
+   The app keeps working from localStorage exactly as before. When a device joins a family,
+   the state is split into small units – trip meta, one per day, one per score, one per
+   game-state key, one per photo page – each stored as a document families/{code}/u/{unit}.
+   Saving writes only the units that changed; a snapshot listener applies changes from the
+   other devices. Firestore's offline cache queues writes with no connection and sends them
+   when it returns. Scores are separate documents with deterministic ids for tasks and games
+   (task-<task>-<kid>), so two devices marking the same task offline do not double the points. */
+(()=>{
+const CFG={apiKey:"AIzaSyAIYj0y9Ijfy_c_i00eFefNQw7w6Vcbv8E",authDomain:"our-trip-munich.firebaseapp.com",projectId:"our-trip-munich",storageBucket:"our-trip-munich.firebasestorage.app",messagingSenderId:"245149527743",appId:"1:245149527743:web:d4c660190f2b7aee63200a"};
+const CDN='https://www.gstatic.com/firebasejs/13.4.0/';
+const KEY='our-trip-sync',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',MAXDOC=900000;
+const J=x=>JSON.stringify(x);
+const st={fam:null,state:'off',pending:false,last:0,err:'',busy:false,confirm:false,msg:''};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.fam)st.fam=r.fam}catch(e){}
+let fb=null,db=null,user=null,unsub=null,last=new Map(),ready=false,timer=null,first=false;
+/* baseline: a short hash of every unit as last agreed with the family. On startup it tells
+   which units changed on this device while sync was not running (local wins for those). */
+const BKEY='our-trip-sync-base',h=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)+s.length.toString(36)};
+let base={},bt=null;try{base=JSON.parse(localStorage.getItem(BKEY)||'{}')||{}}catch(e){}
+function setBase(m){base={};for(const [k,v] of m)base[k]=h(v);clearTimeout(bt);bt=setTimeout(()=>{try{localStorage.setItem(BKEY,J(base))}catch(e){}},300)}
+
+/* ---- state <-> units ---- */
+const SKIP=new Set(['days','scores','dg','prog','colors','bingo','photos','pre']);
+function flat(S){const m=new Map();m.set('trips',J(S.trips.map(t=>t.id)));
+ for(const t of S.trips){const p='t~'+t.id+'~',meta={};for(const k in t)if(!SKIP.has(k))meta[k]=t[k];
+  const ph=(t.photos||[]).map(x=>[x.id,J(x)]).filter(([,j])=>j.length<MAXDOC);
+  meta.dayIds=t.days.map(d=>d.id);meta.photoIds=ph.map(([i])=>i);m.set(p+'meta',J(meta));
+  t.days.forEach(d=>m.set(p+'day~'+d.id,J(d)));
+  (t.scores||[]).forEach(s=>m.set(p+'s~'+s.id,J(s)));
+  m.set(p+'pre',J(t.pre||{}));m.set(p+'prog',J(t.prog||{}));
+  for(const k in t.dg||{})m.set(p+'dg~'+k,J(t.dg[k]));
+  for(const k in t.colors||{})m.set(p+'col~'+k,J(t.colors[k]));
+  for(const k in t.bingo||{})m.set(p+'bingo~'+k,J(t.bingo[k]));
+  ph.forEach(([i,j])=>m.set(p+'ph~'+i,j))}
+ return m}
+function unflat(m,cur){const G=k=>m.has(k)?JSON.parse(m.get(k)):undefined,out=[];
+ for(const id of G('trips')||[]){const p='t~'+id+'~',meta=G(p+'meta');if(!meta)continue;
+  const t={...meta},dayIds=t.dayIds||[],photoIds=t.photoIds||[];delete t.dayIds;delete t.photoIds;
+  t.days=dayIds.map(d=>G(p+'day~'+d)).filter(Boolean);t.scores=[];t.dg={};t.colors={};t.bingo={};
+  for(const [k,v] of m){if(!k.startsWith(p))continue;const r=k.slice(p.length),i=r.indexOf('~');if(i<0)continue;const kind=r.slice(0,i),sub=r.slice(i+1);
+   if(kind==='s')t.scores.push(JSON.parse(v));else if(kind==='dg')t.dg[sub]=JSON.parse(v);else if(kind==='col')t.colors[sub]=JSON.parse(v);else if(kind==='bingo')t.bingo[sub]=JSON.parse(v)}
+  t.scores.sort((a,b)=>(a.ts||0)-(b.ts||0));t.pre=G(p+'pre')||{};t.prog=G(p+'prog')||{};
+  const lt=cur.trips.find(x=>x.id===id),big=((lt&&lt.photos)||[]).filter(x=>J(x).length>=MAXDOC);
+  t.photos=[...photoIds.map(i=>G(p+'ph~'+i)).filter(Boolean),...big];
+  if(t.days.length)out.push(t)}
+ return out}
+const same=(a,b)=>{if(a.size!==b.size)return false;for(const [k,v] of a)if(b.get(k)!==v)return false;return true};
+
+/* ---- a device that already has points joins a family that already has data ----
+   Content comes from the family. Each local score is matched to the family's trip by day
+   date and task title (or the game's type), and kept unless the same kid already has it. */
+function mergeLocal(remote,S){const R=unflat(remote,{trips:[]});if(!R.length)return remote;
+ const L=S.trips.find(t=>t.id===S.active)||S.trips[0],T=R.find(t=>t.name===L.name)||R[0],m=new Map(remote),p='t~'+T.id+'~';
+ const dayOf=id=>{const ld=L.days.find(d=>d.id===id);return ld&&T.days.find(d=>d.date===ld.date)};
+ const has=(kind,ref,pid)=>T.scores.some(s=>s.kind===kind&&s.ref===ref&&s.pid===pid);
+ for(const s of L.scores||[]){const rd=dayOf(s.day),n={...s,day:rd?rd.id:s.day};
+  if(s.kind==='task'||s.kind==='game'){const ld=L.days.find(d=>(s.kind==='task'?d.tasks:d.games||[]).some(x=>x.id===s.ref));if(!ld)continue;
+   const rdd=T.days.find(d=>d.date===ld.date);if(!rdd)continue;let rx;
+   if(s.kind==='task'){const lx=ld.tasks.find(x=>x.id===s.ref);rx=rdd.tasks.find(x=>x.title===lx.title)||rdd.tasks[ld.tasks.indexOf(lx)]}
+   else{const lx=ld.games.find(x=>x.id===s.ref);rx=(rdd.games||[]).find(x=>x.key===lx.key&&x.opt===lx.opt&&x.title===lx.title)}
+   if(!rx||has(s.kind,rx.id,s.pid))continue;n.ref=rx.id;n.day=rdd.id;n.id=s.kind+'-'+rx.id+'-'+s.pid;T.scores.push(n)}
+  else if(!T.scores.some(x=>x.id===s.id)){T.scores.push(n)}else continue;
+  m.set(p+'s~'+n.id,J(n))}
+ if(!Object.keys(T.pre||{}).length&&Object.keys(L.pre||{}).length)m.set(p+'pre',J(L.pre));
+ return m}
+
+/* ---- firebase ---- */
+async function lib(){if(fb)return fb;
+ const [app,auth,fs]=await Promise.all(['app','auth','firestore'].map(n=>import(CDN+'firebase-'+n+'.js')));
+ const a=app.initializeApp(CFG);
+ try{db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch(e){db=fs.getFirestore(a)}
+ fb={auth,fs,au:auth.getAuth(a)};return fb}
+async function signIn(){const au=fb.au;await au.authStateReady();return au.currentUser||(await fb.auth.signInAnonymously(au)).user}
+const col=()=>fb.fs.collection(db,'families',st.fam,'u');
+const ud=k=>fb.fs.doc(db,'families',st.fam,'u',k);
+
+function write(ops){const {fs}=fb;for(let i=0;i<ops.length;i+=400){const b=fs.writeBatch(db);
+ ops.slice(i,i+400).forEach(([k,v])=>v===null?b.delete(ud(k)):b.set(ud(k),{j:v,ts:fs.serverTimestamp(),by:user.uid}));
+ b.commit().catch(e=>{st.err=e.code||String(e);ui()})}}   // not awaited: with no connection it resolves only later
+function push(){timer=null;if(!ready)return;const m=flat(TripApp.S),ops=[];
+ for(const [k,v] of m)if(last.get(k)!==v)ops.push([k,v]);for(const k of last.keys())if(!m.has(k))ops.push([k,null]);
+ last=m;setBase(m);if(ops.length)write(ops)}
+function changed(){if(!ready)return;clearTimeout(timer);timer=setTimeout(push,500)}
+
+function listen(){if(unsub)unsub();
+ unsub=fb.fs.onSnapshot(col(),{includeMetadataChanges:true},snap=>{const md=snap.metadata;
+  st.state=md.fromCache?'offline':'online';st.pending=md.hasPendingWrites;if(!md.fromCache){st.last=Date.now();st.err=''}
+  if(timer){clearTimeout(timer);push();ui();return}   // local edits first; the next snapshot carries both
+  const m=new Map();snap.forEach(d=>{const j=d.get('j');if(typeof j==='string')m.set(d.id,j)});
+  if(first){if(!m.size&&md.fromCache)return ui();first=false;const L=flat(TripApp.S),merged=new Map(m);
+   for(const [k,v] of L)if(base[k]!==h(v))merged.set(k,v);for(const k in base)if(!L.has(k))merged.delete(k);
+   last=m;if(!same(merged,L)){const trips=unflat(merged,TripApp.S);if(trips.length)TripApp.replace(trips)}push();return ui()}
+  if(m.size&&!same(m,last)){last=m;setBase(m);if(!same(m,flat(TripApp.S))){const trips=unflat(m,TripApp.S);if(trips.length)TripApp.replace(trips)}}
+  ui()},e=>{st.state='error';st.err=e.code||String(e);ui()})}
+
+async function connect(mode){st.busy=true;st.msg='';ui();
+ try{await lib();user=await signIn();const {fs}=fb;
+  if(mode!=='resume'){await fs.setDoc(fs.doc(db,'families',st.fam,'members',user.uid),{at:fs.serverTimestamp(),dev:navigator.userAgent.slice(0,120)})}
+  if(mode==='create'){last=new Map();ready=true;push()}
+  else if(mode==='join'){const snap=await fs.getDocsFromServer(col()),remote=new Map();snap.forEach(d=>{const j=d.get('j');if(typeof j==='string')remote.set(d.id,j)});
+   ready=true;if(!remote.size){last=new Map();push()}
+   else{const merged=mergeLocal(remote,TripApp.S);last=remote;TripApp.replace(unflat(merged,TripApp.S));push()}}
+  else{first=true;ready=true}
+  try{localStorage.setItem(KEY,J({fam:st.fam}))}catch(e){}
+  st.state=navigator.onLine?'online':'offline';listen();st.busy=false;ui();return true}
+ catch(e){st.busy=false;ready=false;st.state=st.fam&&mode==='resume'?'error':'off';st.err=e.code||e.message||String(e);
+  if(mode!=='resume'){st.fam=null;st.msg=navigator.onLine?'לא הצלחנו להתחבר: '+st.err:'צריך אינטרנט כדי להצטרף בפעם הראשונה'}
+  ui();return false}}
+
+function leave(){if(unsub)unsub();unsub=null;ready=false;st.fam=null;st.state='off';st.confirm=false;last=new Map();base={};
+ try{localStorage.removeItem(KEY);localStorage.removeItem(BKEY)}catch(e){}ui()}
+
+const newCode=()=>{const a=crypto.getRandomValues(new Uint8Array(12));return [...a].map(x=>ABC[x%ABC.length]).join('')};
+const fmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function ui(){window.TripApp&&TripApp.refresh()}
+
+function view(esc){
+ if(!st.fam)return `<h3 style="margin:4px 0 6px">סנכרון בין המכשירים</h3>
+<p class="sub">כשהסנכרון פעיל, כל מכשיר במשפחה רואה את אותן משימות, נקודות ותוכן. בלי אינטרנט הכל ממשיך לעבוד, והשינויים נשלחים כשהחיבור חוזר.</p>
+<h3 style="margin:16px 0 6px">מכשיר ראשון (של אמא)</h3><p class="sub">יוצר קוד משפחתי ומעלה את מה שיש במכשיר הזה.</p>
+<button class="btn wide" data-sync="create" ${st.busy?'disabled':''}>יצירת קוד משפחתי</button>
+<h3 style="margin:22px 0 6px">מכשיר נוסף</h3><p class="sub">מקלידים את הקוד מהמכשיר של אמא. התוכן מגיע מהמשפחה, והנקודות שכבר נצברו במכשיר הזה נשמרות.</p>
+<label class="f" for="syC">קוד משפחתי</label><input id="syC" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="letter-spacing:2px;text-align:center">
+<button class="btn wide" data-sync="join" ${st.busy?'disabled':''} style="margin-top:8px">הצטרפות</button>
+${st.busy?'<p class="sub">מתחבר…</p>':''}${st.msg?`<p class="lock" style="color:var(--red)">${esc(st.msg)}</p>`:''}`;
+ const S2={online:['מחובר ומסונכרן','g'],offline:['אין חיבור עכשיו. השינויים נשמרים ויישלחו כשהחיבור יחזור',''],error:['שגיאה בסנכרון: '+esc(st.err),''],off:['מתחבר…','']}[st.state]||['מתחבר…',''];
+ const pend=st.pending&&st.state==='online'?' · שולח שינויים…':'';
+ const when=st.last?new Date(st.last).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):'';
+ return `<h3 style="margin:4px 0 6px">סנכרון בין המכשירים</h3>
+<div class="row"><span class="t">${S2[0]}${pend}<small>${when?'עדכון אחרון מהשרת: '+when:'עוד לא הייתה תקשורת עם השרת'}</small></span>${S2[1]?'<span class="badge g">פעיל</span>':''}</div>
+<label class="f">הקוד המשפחתי</label>
+<div dir="ltr" style="font:800 24px/1.3 Rubik,monospace;letter-spacing:3px;text-align:center;background:var(--soft2);border:1.5px solid var(--line);border-radius:14px;padding:12px">${esc(fmt(st.fam))}</div>
+<p class="sub">בכל מכשיר נוסף: אזור אמא ← סנכרון ← להקליד את הקוד. צריך אינטרנט רק בהצטרפות הראשונה. לא לשתף את הקוד מחוץ למשפחה.</p>
+<div class="acts"><button class="btn ghost" data-sync="copy">העתקת הקוד</button><button class="btn red" data-sync="leave">${st.confirm?'בטוח? לחיצה נוספת תנתק':'ניתוק המכשיר הזה'}</button></div>
+${st.msg?`<p class="sub">${esc(st.msg)}</p>`:''}
+<p class="lock">ניתוק לא מוחק כלום: מה שיש במכשיר נשאר בו, ומה שיש במשפחה נשאר אצל השאר.</p>`}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sync]');if(!b||st.busy)return;const a=b.dataset.sync;st.msg='';
+ if(a==='create'){st.fam=newCode();await connect('create')}
+ else if(a==='join'){const c=norm(document.getElementById('syC')?.value);
+  if(c.length!==12||[...c].some(x=>!ABC.includes(x))){st.msg='הקוד צריך להיות 12 תווים, כמו שמופיע במכשיר של אמא';return ui()}
+  st.fam=c;await connect('join')}
+ else if(a==='copy'){try{await navigator.clipboard.writeText(fmt(st.fam));st.msg='הקוד הועתק'}catch(_){st.msg='לא הצלחנו להעתיק. אפשר לסמן ולהעתיק ידנית'}ui()}
+ else if(a==='leave'){if(!st.confirm){st.confirm=true;return ui()}leave()}});
+addEventListener('online',()=>{if(st.fam&&!ready&&!st.busy)connect('resume')});
+
+window.TripSync={changed,view,get on(){return !!st.fam},_t:{flat,unflat,mergeLocal,same}};   // _t: pure helpers, used by the QA script
+if(st.fam)connect('resume');
+})();
 </script>
 <script>
 /* PWA: register the service worker so the app opens with no connection (skipped when opened as a local file) */
