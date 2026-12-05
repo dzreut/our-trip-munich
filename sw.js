@@ -4,7 +4,7 @@
    Google Fonts and the Firebase SDK: cache-first (a versioned URL never changes), so sync
    also starts with no connection.
    Bump VERSION on every release that changes a precached file. */
-const VERSION = 'v7-sync-3';
+const VERSION = 'v7-sync-4';
 const SHELL = `shell-${VERSION}`;
 const FONTS = 'fonts-v1';
 const LIBS = 'libs-v1';
