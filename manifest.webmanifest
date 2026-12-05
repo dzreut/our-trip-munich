@@ -1,0 +1,18 @@
+{
+  "name": "הטיול שלנו – מינכן",
+  "short_name": "הטיול שלנו",
+  "description": "אפליקציית טיול משפחתית: משימות וניקוד לילדים, משחקים יומיים, השמעה בגרמנית ומידע תפעולי לכל יום.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efeafc",
+  "theme_color": "#16206b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

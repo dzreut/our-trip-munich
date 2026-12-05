@@ -48,7 +48,7 @@ I wanted **one place** that turns each day into something the kids look forward 
 ## Technical highlights
 
 - **Zero dependencies, single file.** Vanilla HTML/CSS/JS in one `index.html` (~440 KB including every image as embedded WebP). No build step, no framework, no server.
-- **Offline-first.** All content, art, games and scoring live in the file; state persists in `localStorage`.
+- **Offline-first PWA.** All content, art, games and scoring live in the file; state persists in `localStorage`. A service worker caches the app shell (network-first with a 3 s fallback to cache, so new releases still arrive) and Google Fonts (cache-first), so the app opens with no connection and installs to the home screen.
 - **Versioned data migrations.** The saved state carries a schema version (currently v6). Each release ships an idempotent migration (new route, rewritten tasks, a new prep day, rescaled points…) that upgrades data already on the device **without losing a child's earned points**.
 - **Client-side image processing** for photo → coloring page:
   k-means++ color clustering → snapping to a 14-crayon palette (each with Hebrew & German names) → 3×3 mode filtering → connected-component labelling → merging of tiny regions → chamfer distance transform to place each label at the point farthest from its borders → run-length encoding for compact storage.
@@ -92,11 +92,14 @@ This project was run like a small product:
 ## Run it
 
 No install needed – open [`index.html`](index.html) in any modern browser, or use the [live demo](https://dzreut.github.io/our-trip-munich/).
-Best viewed on a phone (or the browser's mobile emulation). Progress is saved in the browser on that device.
+Best viewed on a phone (or the browser's mobile emulation). Progress is saved in the browser on that device. Open it once online and "Add to Home Screen" – after that it opens offline too.
 
 ```
 our-trip-munich/
 ├── index.html            # the entire app
+├── sw.js                 # service worker (offline + updates)
+├── manifest.webmanifest  # install to home screen
+├── icons/
 └── docs/
     ├── אפיון.md          # product spec (Hebrew), with section IDs and changelog
     ├── תוכן.md           # full content appendix: schedule, info, tasks, games

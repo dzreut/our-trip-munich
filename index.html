@@ -6,6 +6,12 @@
 <title>הטיול שלנו – מינכן</title>
 <meta name="description" content="אפליקציית טיול משפחתית: משימות וניקוד לילדים, משחקים יומיים, השמעה בגרמנית ומידע תפעולי לכל יום.">
 <meta name="theme-color" content="#16206b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הטיול שלנו">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8.5 17.5 19 2.7-13.8 13.4 3.3 19L32 47.6 15 56.6l3.3-19L4.5 24.2l19-2.7z' fill='%23fbbf24'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -1362,6 +1368,10 @@ if(e.key==='Escape'){if(GM&&ui.screen==='game')closeGame();else if(ui.drawer)clo
 addEventListener('resize',()=>$$('[data-keep]').forEach(dots));
 render();requestAnimationFrame(scrollActiveDay);
 }
+</script>
+<script>
+/* PWA: register the service worker so the app opens with no connection (skipped when opened as a local file) */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
