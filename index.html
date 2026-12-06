@@ -1059,7 +1059,7 @@ else if(A.tab==='info'){const it=d.info[A.cat]||{sub:'',body:'',tip:''};body=`${
 <label class="f" for="iSub">כותרת משנה</label><input id="iSub" value="${esc(it.sub)}"><label class="f" for="iBody">תוכן</label><textarea id="iBody" rows="6">${esc(it.body)}</textarea><label class="f" for="iTip">טיפ חשוב (לא חובה)</label><input id="iTip" value="${esc(it.tip)}"><label class="f" for="iPl">קישורים למפות – שורה לכל מקום: שם | מה לחפש</label><textarea id="iPl" rows="3" dir="auto">${esc((it.places||[]).map(p=>p.n+' | '+p.q).join('\n'))}</textarea><label class="f" for="iRt">מסלולי ניווט – שורה לכל מסלול: שם | מוצא (לא חובה) | יעד | driving / transit / walking</label><textarea id="iRt" rows="3" dir="auto">${esc((it.routes||[]).map(r=>[r.n,r.from||'',r.to,r.mode||'driving'].join(' | ')).join('\n'))}</textarea><button class="btn wide" data-a="i-save">שמירת המידע</button>
 <h3 style="margin:22px 0 0">מידע כללי לטיול</h3><label class="f" for="xT">כותרת</label><input id="xT" value="${esc(t.extra?.title)}"><label class="f" for="xB">תוכן</label><textarea id="xB" rows="5">${esc(t.extra?.body)}</textarea><button class="btn ghost wide" data-a="x-save">שמירה</button>`}
 else if(A.tab==='hotels'){body=`${t.hotels.map(h=>A.edit===h.id?hotelForm(h):`<div class="row"><span class="grip">⋮⋮</span><span class="t">${esc(h.name)}<small>${esc(h.addr)}</small></span>${OPS('h',h.id)}</div>`).join('')}${A.edit==='newhotel'?hotelForm({id:'newhotel',name:'',addr:'',note:'',checkin:'',checkout:'',booking:''}):`<button class="btn ghost wide" data-a="h-new">+ הוספת מלון</button>`}`}
-else if(A.tab==='photo'){const dr=ui.phDraft;body=`<p class="sub" style="margin:4px 0 10px">מעלים תמונה, והאפליקציה הופכת אותה לדף צביעה עם אזורים מסומנים ומקרא צבעים. הכל קורה במכשיר עצמו, בלי אינטרנט. הדפים שנשמרים מופיעים לילדים במשחק "צביעה לפי קוד".</p>
+else if(A.tab==='photo'){const dr=ui.phDraft;body=`<p class="sub" style="margin:4px 0 10px">מעלים תמונה, והאפליקציה הופכת אותה לדף צביעה עם אזורים מסומנים ומקרא צבעים. הכל קורה במכשיר עצמו, בלי אינטרנט. הדפים שנשמרים מופיעים לילדים במשחק "צביעה לפי קוד".</p><p class="hint" style="margin:-4px 0 10px">הכי טוב עובדות תמונות פשוטות: דמות, חיה או חפץ אחד גדול על רקע נקי. לשקד – פירוט "פשוט" ו-4–6 צבעים; לנדב – "מפורט" ו-8 צבעים.</p>
 <label class="upl" for="phFile">${ic('palette')}<span>${ui.phName?esc(ui.phName):'בחירת תמונה מהגלריה או מהמצלמה'}</span></label><input type="file" id="phFile" accept="image/*" hidden>
 <div class="grid2"><div><label class="f" for="phK">מספר צבעים: <b id="phKv">${ui.phK}</b></label><input type="range" id="phK" min="3" max="10" value="${ui.phK}" style="padding:0"></div><div><label class="f" for="phD">רמת פירוט</label><select id="phD">${[[1,'פשוט (לגיל 6)'],[2,'בינוני'],[3,'מפורט (לגיל 10)']].map(([v,n])=>`<option value="${v}" ${ui.phD==v?'selected':''}>${n}</option>`).join('')}</select></div></div>
 <label class="f" for="phS">סגנון מפתח הצביעה</label><select id="phS">${[['abc','אותיות א׳-ב׳ (לגיל 6)'],['init','האות הראשונה של שם הצבע'],['math','תרגילי חשבון (לגיל 10)'],['de','שמות הצבעים בגרמנית (לגיל 10)']].map(([v,n])=>`<option value="${v}" ${ui.phS===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -1267,7 +1267,7 @@ return b+`<div class="playbar"><button class="btn wide ${played?'ghost':''}" dat
 function afterDaily(){if(!GM||!GM.g.daily)return;const s=GM.s;if(GM.g.daily!=='color')return;const d=curDay(),D=DD(d),st=dgState(d);
 const svg=$('#codesvg');if(svg){const L=codeLabels(D.color),P=CODE_PICS[D.color],keys=[...new Set(P.map(r=>r[1]))],fills=st.fills[D.color]||{};
 $('#lbls',svg).innerHTML=P.map((r,i)=>{if(fills[i])return '';const p=L[i];if(!p)return '';const txt=regionCode(s.code,keys.indexOf(r[1]),i,r[1]);const fs=Math.max(9,Math.min(22,p.d*.9/(txt.length>2?txt.length*.45:1)));return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" font-size="${fs.toFixed(1)}" text-anchor="middle" dominant-baseline="central" class="clbl">${esc(txt)}</text>`}).join('')}
-const cv=$('#phc');if(cv&&s.photo){const pg=trip().photos.find(x=>x.id===s.photo);if(pg){drawPhoto(cv,pg,'play');cv.onclick=e=>{const m=cv._m;if(!m)return;const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/m.s),y=Math.floor((e.clientY-r.top)/m.s);if(x<0||y<0||x>=pg.W||y>=pg.H)return;const c=m.comp[y*pg.W+x];pg.fills=pg.fills||{};pg.fills[c]=s.sel;save();drawPhoto(cv,pg,'play')}}}}
+const cv=$('#phc');if(cv&&s.photo){const pg=trip().photos.find(x=>x.id===s.photo);if(pg){drawPhoto(cv,pg,'play');cv.onclick=e=>{const m=cv._m;if(!m)return;const r=cv.getBoundingClientRect();const ox=Math.floor((e.clientX-r.left)*m.dpr),oy=Math.floor((e.clientY-r.top)*m.dpr);if(ox<0||oy<0||ox>=m.OW||oy*m.OW>=m.U.length)return;const c=m.U[oy*m.OW+ox];pg.fills=pg.fills||{};pg.fills[c]=s.sel;save();drawPhoto(cv,pg,'play')}}}}
 
 function dailyAct(a,el){const s=GM.s,g=GM.g,d=curDay(),D=DD(d),st=dgState(d);
 switch(a){
@@ -1296,33 +1296,69 @@ case 'played':{if(!st.played[g.daily]){st.played[g.daily]=true;s.msg=awardGame(g
 const CRGB=CRK.map(k=>[1,3,5].map(i=>parseInt(CRAY[k][0].slice(i,i+2),16)));
 const PCACHE=new Map();
 async function loadImg(file){try{return await createImageBitmap(file)}catch(e){return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}}
-function comps4(lab,W,H){const N=W*H,comp=new Int32Array(N).fill(-1),areas=[];let nc=0;const st=[];for(let i=0;i<N;i++){if(comp[i]>=0)continue;const L=lab[i];comp[i]=nc;st.push(i);let a=0;while(st.length){const j=st.pop();a++;const x=j%W,y=(j-x)/W;const nb=[x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1];for(const q of nb)if(q>=0&&comp[q]<0&&lab[q]===L){comp[q]=nc;st.push(q)}}areas.push(a);nc++}return{comp,areas,nc}}
-async function buildPage(file,o){const src=await loadImg(file);const iw=src.width,ih=src.height,maxD=[0,70,100,135][o.detail]||100,sc=Math.min(1,maxD/Math.max(iw,ih));const W=Math.max(10,Math.round(iw*sc)),H=Math.max(10,Math.round(ih*sc)),N=W*H;
-const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.drawImage(src,0,0,W,H);const dt=x.getImageData(0,0,W,H).data;
-const P=new Float32Array(N*3);for(let i=0;i<N;i++){P[i*3]=dt[i*4];P[i*3+1]=dt[i*4+1];P[i*3+2]=dt[i*4+2]}
-const K=Math.max(2,Math.min(12,o.k|0)),C=new Float32Array(K*3),d2=new Float32Array(N).fill(1e12);let ci=(Math.random()*N)|0;
-for(let k=0;k<K;k++){C[k*3]=P[ci*3];C[k*3+1]=P[ci*3+1];C[k*3+2]=P[ci*3+2];let sum=0;for(let i=0;i<N;i++){const a=P[i*3]-C[k*3],b=P[i*3+1]-C[k*3+1],c=P[i*3+2]-C[k*3+2],v=a*a+b*b+c*c;if(v<d2[i])d2[i]=v;sum+=d2[i]}let r=Math.random()*sum;for(let i=0;i<N;i++){r-=d2[i];if(r<=0){ci=i;break}}}
-const A=new Uint8Array(N);for(let it=0;it<10;it++){const S2=new Float64Array(K*4);for(let i=0;i<N;i++){let bi=0,bd=1e12;for(let k=0;k<K;k++){const a=P[i*3]-C[k*3],b=P[i*3+1]-C[k*3+1],c=P[i*3+2]-C[k*3+2],v=a*a+b*b+c*c;if(v<bd){bd=v;bi=k}}A[i]=bi;S2[bi*4]+=P[i*3];S2[bi*4+1]+=P[i*3+1];S2[bi*4+2]+=P[i*3+2];S2[bi*4+3]++}for(let k=0;k<K;k++)if(S2[k*4+3]){C[k*3]=S2[k*4]/S2[k*4+3];C[k*3+1]=S2[k*4+1]/S2[k*4+3];C[k*3+2]=S2[k*4+2]/S2[k*4+3]}}
-const map=[];for(let k=0;k<K;k++){let bi=0,bd=1e12;CRGB.forEach((c,j)=>{const a=C[k*3]-c[0],b=C[k*3+1]-c[1],e=C[k*3+2]-c[2],v=2*a*a+4*b*b+3*e*e;if(v<bd){bd=v;bi=j}});map.push(bi)}
-let lab=new Uint8Array(N);for(let i=0;i<N;i++)lab[i]=map[A[i]];
-for(let pass=0;pass<2;pass++){const nl=new Uint8Array(N),cnt=new Uint16Array(CRK.length);for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){cnt.fill(0);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=y+dy,xx=x2+dx;if(yy>=0&&yy<H&&xx>=0&&xx<W)cnt[lab[yy*W+xx]]++}let b=lab[y*W+x2],bc=0;for(let j=0;j<cnt.length;j++)if(cnt[j]>bc){bc=cnt[j];b=j}nl[y*W+x2]=b}lab=nl}
-const minA=Math.max(8,Math.round(N/([0,90,170,300][o.detail]||170)));let R;
-for(let it=0;it<6;it++){R=comps4(lab,W,H);const small=new Map();for(let i=0;i<N;i++){const c=R.comp[i];if(R.areas[c]>=minA)continue;const x2=i%W,y=(i-x2)/W;for(const q of [x2>0?i-1:-1,x2<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1]){if(q<0||R.comp[q]===c)continue;let m=small.get(c);if(!m){m=new Uint32Array(CRK.length);small.set(c,m)}m[lab[q]]++}}if(!small.size)break;const to=new Map();small.forEach((m,c)=>{let b=-1,bc=0;for(let j=0;j<m.length;j++)if(m[j]>bc){bc=m[j];b=j}if(b>=0)to.set(c,b)});for(let i=0;i<N;i++){const t2=to.get(R.comp[i]);if(t2!=null)lab[i]=t2}}
-R=comps4(lab,W,H);const comp=R.comp,dist=new Float32Array(N);for(let i=0;i<N;i++){const x2=i%W,y=(i-x2)/W;const edge=x2===0||y===0||x2===W-1||y===H-1||comp[i-1]!==comp[i]||comp[i+1]!==comp[i]||comp[i-W]!==comp[i]||comp[i+W]!==comp[i];dist[i]=edge?1:1e9}
-for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){const i=y*W+x2;if(x2>0)dist[i]=Math.min(dist[i],dist[i-1]+1);if(y>0)dist[i]=Math.min(dist[i],dist[i-W]+1)}
-for(let y=H-1;y>=0;y--)for(let x2=W-1;x2>=0;x2--){const i=y*W+x2;if(x2<W-1)dist[i]=Math.min(dist[i],dist[i+1]+1);if(y<H-1)dist[i]=Math.min(dist[i],dist[i+W]+1)}
-const area=new Map();const best=new Array(R.nc).fill(null);for(let i=0;i<N;i++){const c=comp[i];area.set(lab[i],(area.get(lab[i])||0)+1);if(!best[c]||dist[i]>best[c].d)best[c]={x:i%W,y:Math.floor(i/W),d:dist[i],l:lab[i]}}
-const used=[...area.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+function comps4(lab,W,H){const N=W*H,comp=new Int32Array(N).fill(-1),areas=[],firstIdx=[];let nc=0;const st=[];for(let i=0;i<N;i++){if(comp[i]>=0)continue;const L=lab[i];comp[i]=nc;firstIdx.push(i);st.push(i);let a=0;while(st.length){const j=st.pop();a++;const x=j%W,y=(j-x)/W;const nb=[x>0?j-1:-1,x<W-1?j+1:-1,y>0?j-W:-1,y<H-1?j+W:-1];for(const q of nb)if(q>=0&&comp[q]<0&&lab[q]===L){comp[q]=nc;st.push(q)}}areas.push(a);nc++}return{comp,areas,nc,firstIdx}}
+function toLab(r,g,b){const f=c=>{c/=255;return c>0.04045?((c+0.055)/1.055)**2.4:c/12.92};r=f(r);g=f(g);b=f(b);let x=(r*0.4124+g*0.3576+b*0.1805)/0.95047,y=r*0.2126+g*0.7152+b*0.0722,z=(r*0.0193+g*0.1192+b*0.9505)/1.08883;const h=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);return[116*y-16,500*(x-y),200*(y-z)]}
+const CLAB=CRGB.map(c=>toLab(c[0],c[1],c[2]));
+const labD=(a,b)=>{const l=a[0]-b[0],x=a[1]-b[1],y=a[2]-b[2];return l*l+x*x+y*y};
+function median3(px,W,H){const out=new Uint8ClampedArray(px.length),v=[0,0,0,0,0,0,0,0,0];for(let y=0;y<H;y++)for(let x=0;x<W;x++){for(let ch=0;ch<3;ch++){let n=0;for(let dy=-1;dy<=1;dy++){const yy=Math.min(H-1,Math.max(0,y+dy));for(let dx=-1;dx<=1;dx++){const xx=Math.min(W-1,Math.max(0,x+dx));v[n++]=px[(yy*W+xx)*4+ch]}}v.sort((a,b)=>a-b);out[(y*W+x)*4+ch]=v[4]}out[(y*W+x)*4+3]=255}return out}
+async function buildPage(file,o){const src=await loadImg(file);const iw=src.width,ih=src.height,det=o.detail||2,maxD=[0,180,240,320][det],sc=Math.min(1,maxD/Math.max(iw,ih));
+const W=Math.max(16,Math.round(iw*sc)),H=Math.max(16,Math.round(ih*sc)),N=W*H;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.drawImage(src,0,0,W,H);
+let px=cx.getImageData(0,0,W,H).data;px=median3(px,W,H);if(det===1)px=median3(px,W,H);
+const L=new Float32Array(N*3);for(let i=0;i<N;i++){const q=toLab(px[i*4],px[i*4+1],px[i*4+2]);L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
+/* k-means++ in Lab: more clusters than final colors, to keep shapes apart */
+const nColors=Math.max(2,Math.min(12,o.k|0)),K=Math.min(16,nColors+4),C=new Float32Array(K*3),d2=new Float32Array(N).fill(1e12);let ci=(N/2)|0;
+for(let k=0;k<K;k++){C[k*3]=L[ci*3];C[k*3+1]=L[ci*3+1];C[k*3+2]=L[ci*3+2];let sum=0;for(let i=0;i<N;i++){const a=L[i*3]-C[k*3],b=L[i*3+1]-C[k*3+1],c=L[i*3+2]-C[k*3+2],v=a*a+b*b+c*c;if(v<d2[i])d2[i]=v;sum+=d2[i]}let r=Math.random()*sum;for(let i=0;i<N;i++){r-=d2[i];if(r<=0){ci=i;break}}}
+const A=new Uint8Array(N);for(let it=0;it<12;it++){const S2=new Float64Array(K*4);for(let i=0;i<N;i++){let bi=0,bd=1e12;for(let k=0;k<K;k++){const a=L[i*3]-C[k*3],b=L[i*3+1]-C[k*3+1],c=L[i*3+2]-C[k*3+2],v=a*a+b*b+c*c;if(v<bd){bd=v;bi=k}}A[i]=bi;S2[bi*4]+=L[i*3];S2[bi*4+1]+=L[i*3+1];S2[bi*4+2]+=L[i*3+2];S2[bi*4+3]++}for(let k=0;k<K;k++)if(S2[k*4+3]){C[k*3]=S2[k*4]/S2[k*4+3];C[k*3+1]=S2[k*4+1]/S2[k*4+3];C[k*3+2]=S2[k*4+2]/S2[k*4+3]}}
+/* smooth cluster map */
+let lab=A;const passes=det===1?3:2;for(let pass=0;pass<passes;pass++){const nl=new Uint8Array(N),cnt=new Uint16Array(K);for(let y=0;y<H;y++)for(let x=0;x<W;x++){cnt.fill(0);for(let dy=-1;dy<=1;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-1;dx<=1;dx++){const xx=x+dx;if(xx>=0&&xx<W)cnt[lab[yy*W+xx]]++}}let b=lab[y*W+x],bc=cnt[b];for(let j=0;j<K;j++)if(cnt[j]>bc){bc=cnt[j];b=j}nl[y*W+x]=b}lab=nl}
+/* regions: merge tiny ones, then cap the count by age */
+const minA=Math.max(14,Math.round(N/([0,140,300,480][det]))),cap=[0,18,32,48][det];let R;
+const mergeSet=pick=>{if(!pick.size)return false;const votes=new Map();
+for(let i=0;i<N;i++){const c=R.comp[i];if(!pick.has(c))continue;const x=i%W,y=(i-x)/W;for(const q of [x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1]){if(q<0)continue;const cq=R.comp[q];if(cq===c||pick.has(cq))continue;let m=votes.get(c);if(!m){m=new Float32Array(K);votes.set(c,m)}m[lab[q]]++}}
+const to=new Map();votes.forEach((m,c)=>{let b=-1,bs=0;const own=lab[R.firstIdx[c]];for(let j=0;j<K;j++){if(!m[j]||j===own)continue;const sim=m[j]/(1+Math.sqrt((C[j*3]-C[own*3])**2+(C[j*3+1]-C[own*3+1])**2+(C[j*3+2]-C[own*3+2])**2)/25);if(sim>bs){bs=sim;b=j}}if(b>=0)to.set(c,b)});
+if(!to.size)return false;for(let i=0;i<N;i++){const t2=to.get(R.comp[i]);if(t2!=null)lab[i]=t2}return true};
+const smallest=(limitArea,maxMerge)=>{R=comps4(lab,W,H);const pick=new Set();const ord=R.areas.map((a,i)=>[a,i]).filter(([a])=>a<limitArea).sort((p,q)=>p[0]-q[0]);
+const nb=new Map();if(ord.length){const want=new Set(ord.slice(0,maxMerge*3).map(o2=>o2[1]));for(let i=0;i<N;i++){const c=R.comp[i];if(!want.has(c))continue;const x=i%W;for(const q of [x<W-1?i+1:-1,i+W<N?i+W:-1]){if(q<0)continue;const cq=R.comp[q];if(cq!==c&&want.has(cq)){(nb.get(c)||nb.set(c,new Set()).get(c)).add(cq);(nb.get(cq)||nb.set(cq,new Set()).get(cq)).add(c)}}}}
+for(const [,c] of ord){if(pick.size>=maxMerge)break;const n=nb.get(c);if(n&&[...n].some(x=>pick.has(x)))continue;pick.add(c)}return mergeSet(pick)};
+for(let it=0;it<10;it++)if(!smallest(minA,1e9))break;
+for(let it=0;it<40;it++){R=comps4(lab,W,H);if(R.nc<=cap)break;if(!smallest(Infinity,Math.max(1,Math.ceil((R.nc-cap)*0.5))))break}
+/* thin slivers (less than ~3 cells wide) are hard to colour: merge them too */
+for(let it=0;it<3;it++){R=comps4(lab,W,H);const th=new Float32Array(R.nc);const dd=new Float32Array(N);for(let i=0;i<N;i++){const x=i%W,y=(i-x)/W,c=R.comp[i];dd[i]=(x===0||y===0||x===W-1||y===H-1||R.comp[i-1]!==c||R.comp[i+1]!==c||R.comp[i-W]!==c||R.comp[i+W]!==c)?1:1e9}
+for(let i=0;i<N;i++){const x=i%W;if(x>0)dd[i]=Math.min(dd[i],dd[i-1]+1);if(i>=W)dd[i]=Math.min(dd[i],dd[i-W]+1)}for(let i=N-1;i>=0;i--){const x=i%W;if(x<W-1)dd[i]=Math.min(dd[i],dd[i+1]+1);if(i+W<N)dd[i]=Math.min(dd[i],dd[i+W]+1)}
+for(let i=0;i<N;i++){const c=R.comp[i];if(dd[i]>th[c])th[c]=dd[i]}const pick=new Set();for(let c=0;c<R.nc;c++)if(th[c]<1.6&&R.nc-pick.size>3)pick.add(c);if(!mergeSet(pick))break}
+R=comps4(lab,W,H);const comp=R.comp,nc=R.nc;
+/* each region gets the crayon nearest to its average colour; then limit the palette */
+const sum=new Float64Array(nc*4);for(let i=0;i<N;i++){const c=comp[i];sum[c*4]+=L[i*3];sum[c*4+1]+=L[i*3+1];sum[c*4+2]+=L[i*3+2];sum[c*4+3]++}
+const mean=[...Array(nc)].map((_,c)=>[sum[c*4]/sum[c*4+3],sum[c*4+1]/sum[c*4+3],sum[c*4+2]/sum[c*4+3]]);
+const cray=mean.map(m=>{let bi=0,bd=1e12;CLAB.forEach((cl,j)=>{const v=labD(m,cl);if(v<bd){bd=v;bi=j}});return bi});
+for(;;){const area=new Map();cray.forEach((k,c)=>area.set(k,(area.get(k)||0)+sum[c*4+3]));if(area.size<=nColors)break;const least=[...area.entries()].sort((a,b)=>a[1]-b[1])[0][0];
+for(let c=0;c<nc;c++)if(cray[c]===least){let bi=-1,bd=1e12;area.forEach((_,k)=>{if(k===least)return;const v=labD(mean[c],CLAB[k]);if(v<bd){bd=v;bi=k}});cray[c]=bi}}
+/* label positions: deepest point of each region */
+const dist=new Float32Array(N);for(let i=0;i<N;i++){const x=i%W,y=(i-x)/W;dist[i]=(x===0||y===0||x===W-1||y===H-1||comp[i-1]!==comp[i]||comp[i+1]!==comp[i]||comp[i-W]!==comp[i]||comp[i+W]!==comp[i])?1:1e9}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(x>0)dist[i]=Math.min(dist[i],dist[i-1]+1);if(y>0){dist[i]=Math.min(dist[i],dist[i-W]+1);if(x>0)dist[i]=Math.min(dist[i],dist[i-W-1]+1.414);if(x<W-1)dist[i]=Math.min(dist[i],dist[i-W+1]+1.414)}}
+for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const i=y*W+x;if(x<W-1)dist[i]=Math.min(dist[i],dist[i+1]+1);if(y<H-1){dist[i]=Math.min(dist[i],dist[i+W]+1);if(x<W-1)dist[i]=Math.min(dist[i],dist[i+W+1]+1.414);if(x>0)dist[i]=Math.min(dist[i],dist[i+W-1]+1.414)}}
+const best=new Array(nc).fill(null);for(let i=0;i<N;i++){const c=comp[i];if(!best[c]||dist[i]>best[c].d)best[c]={x:i%W,y:Math.floor(i/W),d:dist[i]}}
+const kArea=new Map();cray.forEach((k,c)=>kArea.set(k,(kArea.get(k)||0)+sum[c*4+3]));const used=[...kArea.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
 const rle=[];let cur=comp[0],run=0;for(let i=0;i<N;i++){if(comp[i]===cur)run++;else{rle.push(cur,run);cur=comp[i];run=1}}rle.push(cur,run);
-return{id:uid(),name:o.name||'דף צביעה',W,H,rle,style:o.style,keys:used.map(i=>CRK[i]),comps:best.map(b=>({k:used.indexOf(b.l),x:b.x,y:b.y,d:Math.round(b.d*10)/10})),fills:{}}}
+return{id:uid(),name:o.name||'דף צביעה',W,H,rle,style:o.style,v:2,keys:used.map(i=>CRK[i]),comps:best.map((b,c)=>({k:used.indexOf(cray[c]),x:b.x,y:b.y,d:Math.round(b.d*10)/10})),fills:{}}}
 function pageComp(pg){let c=PCACHE.get(pg.id);if(c&&c.length===pg.W*pg.H)return c;c=new Int32Array(pg.W*pg.H);let p=0;for(let i=0;i<pg.rle.length;i+=2){c.fill(pg.rle[i],p,p+pg.rle[i+1]);p+=pg.rle[i+1]}PCACHE.set(pg.id,c);return c}
-function drawPhoto(cv,pg,mode){const comp=pageComp(pg),W=pg.W,H=pg.H,wrap=cv.parentElement,avail=Math.min(520,(wrap&&wrap.clientWidth)||320),s=avail/W,dpr=devicePixelRatio||1;
-cv.width=Math.round(W*s*dpr);cv.height=Math.round(H*s*dpr);cv.style.width=W*s+'px';cv.style.height=H*s+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-const fills=pg.fills||{},col=c=>mode==='answer'?CRAY[pg.keys[pg.comps[c].k]][0]:(fills[c]?CRAY[fills[c]][0]:'#fff');
-for(let y=0;y<H;y++){let x0=0;for(let x2=1;x2<=W;x2++){if(x2===W||comp[y*W+x2]!==comp[y*W+x0]){x.fillStyle=col(comp[y*W+x0]);x.fillRect(x0*s,y*s,(x2-x0)*s+.6,s+.6);x0=x2}}}
-x.beginPath();for(let y=0;y<H;y++)for(let x2=0;x2<W;x2++){const i=y*W+x2;if(x2<W-1&&comp[i]!==comp[i+1]){x.moveTo((x2+1)*s,y*s);x.lineTo((x2+1)*s,(y+1)*s)}if(y<H-1&&comp[i]!==comp[i+W]){x.moveTo(x2*s,(y+1)*s);x.lineTo((x2+1)*s,(y+1)*s)}}x.strokeStyle='#3a3550';x.lineWidth=1.1;x.stroke();x.strokeRect(.5,.5,W*s-1,H*s-1);
-if(mode!=='answer'){x.fillStyle='#3a3550';x.textAlign='center';x.textBaseline='middle';pg.comps.forEach((c,i)=>{if(fills[i])return;const t=regionCode(pg.style,c.k,i,pg.keys[c.k]);const fs=Math.max(7,Math.min(16,c.d*s*.95/(t.length>2?t.length*.42:1)));x.font=`700 ${fs}px Rubik,Arial,sans-serif`;x.fillText(t,(c.x+.5)*s,(c.y+.5)*s)})}
-cv._m={s,comp}}
+/* smooth render: each screen pixel takes the region with the largest bilinear weight among the 4 nearest cells, so borders come out as smooth curves instead of steps */
+function drawPhoto(cv,pg,mode){const comp=pageComp(pg),W=pg.W,H=pg.H,wrap=cv.parentElement,avail=Math.min(520,(wrap&&wrap.clientWidth?wrap.clientWidth-16:320)),s=avail/W,dpr=Math.min(2.5,devicePixelRatio||1),S=s*dpr;
+const OW=Math.max(1,Math.round(W*S)),OH=Math.max(1,Math.round(H*S));cv.width=OW;cv.height=OH;cv.style.width=OW/dpr+'px';cv.style.height=OH/dpr+'px';const x=cv.getContext('2d');
+const U=new Int32Array(OW*OH),VK=new Int32Array(16),VW=new Float32Array(16);for(let oy=0;oy<OH;oy++){const fy=(oy+.5)/S-.5,y0=Math.max(0,Math.min(H-1,Math.floor(fy))),y1=Math.min(H-1,y0+1),ty=Math.max(0,Math.min(1,fy-y0));
+for(let ox=0;ox<OW;ox++){const fx=(ox+.5)/S-.5,x0=Math.max(0,Math.min(W-1,Math.floor(fx))),x1=Math.min(W-1,x0+1),tx=Math.max(0,Math.min(1,fx-x0));
+const a=comp[y0*W+x0];if(a===comp[y0*W+x1]&&a===comp[y1*W+x0]&&a===comp[y1*W+x1]){U[oy*OW+ox]=a;continue}
+let n=0;for(let yy=y0-1;yy<=y0+2;yy++){if(yy<0||yy>=H)continue;const dy=yy-fy;for(let xx=x0-1;xx<=x0+2;xx++){if(xx<0||xx>=W)continue;const dx=xx-fx,w=Math.exp(-(dx*dx+dy*dy)/1.3),k=comp[yy*W+xx];let f=-1;for(let t=0;t<n;t++)if(VK[t]===k){f=t;break}if(f<0){VK[n]=k;VW[n]=w;n++}else VW[f]+=w}}
+let best=VK[0],bw=VW[0];for(let t=1;t<n;t++)if(VW[t]>bw){bw=VW[t];best=VK[t]}U[oy*OW+ox]=best}}
+const fills=pg.fills||{},colOf=new Map();const col=c=>{let v=colOf.get(c);if(v)return v;const h=mode==='answer'?CRAY[pg.keys[pg.comps[c].k]][0]:(fills[c]?CRAY[fills[c]][0]:'#ffffff');v=[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];colOf.set(c,v);return v};
+const img=x.createImageData(OW,OH),D=img.data,lw=dpr>=2?2:1;
+for(let i=0;i<OW*OH;i++){const v=col(U[i]);D[i*4]=v[0];D[i*4+1]=v[1];D[i*4+2]=v[2];D[i*4+3]=255}
+for(let oy=0;oy<OH;oy++)for(let ox=0;ox<OW;ox++){const i=oy*OW+ox,u=U[i];let edge=ox===0||oy===0||ox===OW-1||oy===OH-1;if(!edge){for(let k=1;k<=lw&&!edge;k++){if(ox+k<OW&&U[i+k]!==u)edge=true;else if(oy+k<OH&&U[i+k*OW]!==u)edge=true}}if(edge){D[i*4]=58;D[i*4+1]=53;D[i*4+2]=80}}
+x.putImageData(img,0,0);
+if(mode!=='answer'){x.fillStyle='#2a2450';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';pg.comps.forEach((c,i)=>{if(fills[i])return;const t=regionCode(pg.style,c.k,i,pg.keys[c.k]);const room=c.d*S*1.5;const fs=Math.max(9*dpr,Math.min(18*dpr,room/(t.length>2?t.length*.55:1)));x.font=`800 ${fs}px Rubik,system-ui,Arial,sans-serif`;const px2=(c.x+.5)*S,py=(c.y+.5)*S;x.lineWidth=Math.max(2,fs/5);x.strokeStyle='#fff';x.strokeText(t,px2,py);x.fillText(t,px2,py)})}
+cv._m={s:S/dpr,dpr,U,OW,comp}}
+
 const legend=pg=>`<div class="ckeys">${pg.keys.map((c,ki)=>`<span class="ckey"><i style="background:${CRAY[c][0]}"></i><b>${esc(keyCode(pg.style,ki,c))}</b><span>${CRAY[c][1]}</span></span>`).join('')}</div>`;
 
 /* ---------- events ---------- */
