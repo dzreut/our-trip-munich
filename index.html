@@ -570,8 +570,7 @@ puzzle:{n:'פאזל מינכן',icon:'puzzle'},
 memory:{n:'משחק זיכרון',icon:'memory'},
 color:{n:'צביעה',icon:'palette',opts:{slide:'מגלשת מים ודקל',castle:'טירה על הגבעה',fish:'דג בים'}},
 bingo:{n:'בינגו דרכים',icon:'bingo'},
-wyr:{n:'מה הייתם מעדיפים?',icon:'scale'},
-imagine:{n:'אתגר דמיון',icon:'pencil'}
+wyr:{n:'מה הייתם מעדיפים?',icon:'scale'}
 };
 const gTitle=g=>g.title||GAMES[g.key]?.n||'';
 
@@ -662,6 +661,10 @@ color:'lego',
 memory:[['lego','Stein','קובייה'],['coaster','Achterbahn','רכבת הרים'],['skate','Schlittschuh','מחליק'],['tree','Tannenbaum','עץ אשוח'],['plane','Flugzeug','מטוס'],['suitcase','Koffer','מזוודה']],
 phrases:[['Zwei Kinder und eine Erwachsene, bitte.','צְוַוי *קִינְ*-דֶר אוּנְט *אַיְי*-נֶה אֶר-*וַואק*-סֶה-נֶה, *בִּי*-טֶה','שני ילדים ומבוגרת אחת, בבקשה.','בכניסה'],['Wann beginnt die Lasershow?','*וַואן* בֶּה-*גִינְט* דִי *לֵיי*-זֶר-שׁוֹ','מתי מתחיל מופע הלייזר?','בפארק'],['Eine Pizza Margherita, bitte.','*אַיְי*-נֶה *פִּי*-צָה מַר-גֶה-*רִי*-טָה, *בִּי*-טֶה','פיצה מרגריטה אחת, בבקשה.','ב-Pizza Mania'],['Das macht Spaß!','דַאס *מַאכְט* *שְׁפָּאס*','זה כיף!','בכל מקום'],['Wo ist der Ausgang?','*וֹו* אִיסְט דֶר *אָאוּס*-גַאנְג','איפה היציאה?','בסוף היום']]},
 '30.12':{
+more:[
+{id:'rhyme',name:'משחק החרוזים',how:'כל המשפחה מחפשת מילים מתחרזות. אפשר לחרוז זוגות, ואפשר לבנות שרשרת של מילים שמתחרזות אחת עם השנייה – למשל: צהוב ← קרוב ← מיקרוב. אפשר גם להמציא "שטוזים" (שטויות בחרוזים), בסגנון דתיה בן-דור ויובל המבולבל. לא משנה עד כמה החרוז עובד – העיקר שיהיה מצחיק ומהנה. מתאים בערך מגיל 4.',six:'מספיק חרוז אחד לכל מילה – וגם מילה מומצאת נחשבת!',ten:'לבנות שרשרת של 5 מילים מתחרזות לפחות, או משפט "שטוזים" שלם.',ex:['צהוב ← קרוב ← מיקרוב','מטוס ← כוס ← סוס','שער ← נער ← יער']},
+{id:'guess21',name:'21 ניחושים',how:'השחקן המוביל חושב על אישיות, דמות, סרט, ספר או סדרה, וכל השאר צריכים לנחש ב-21 שאלות בלבד. המוביל עונה רק "כן", "לא" או "לא יודע/ת". כשמנחשים, או כשנגמרות השאלות, מישהו אחר הופך למוביל. כדאי להתאים את התכנים לגיל של מי שמשחק.',six:'שקד חושבת על דמות או חיה שכולם מכירים, ואמא עוזרת לה לענות.',ten:'האתגר של נדב: לנחש בפחות מ-15 שאלות.',ex:['זו דמות מסרט?','היא חיה?','היא קיימת באמת?']},
+{id:'yesno',name:'כן / לא / שחור / לבן',how:'מתחילים בשיחה רגילה, שואלים אחד את השני שאלות ועונים – אבל אסור להשתמש באף אחת מהמילים: כן, לא, שחור, לבן. למשל, לשאלה "אתה אוהב אותי?" אפשר לענות "כמובן" או "בוודאי", ולשאלה "באיזה צבע העננים בשמיים?" – "שמנת" או "חלבי". כל אחד מנסה להכשיל את האחרים בשאלות מלכודת. מי שנופל במלכודת ראשון – מפסיד.',six:'שקד יכולה לענות גם בתנועות ראש – רק בלי להגיד את המילים!',ten:'נדב מנסה לשאול שאלות מלכודת שיגרמו לאחרים להגיד מילה אסורה.',ex:['אתה אוהב שוקולד?','איזה צבע יש לשלג?','נכון שאנחנו בשדה התעופה?']}],
 spot:{ctx:'החזרת הרכב ושדה התעופה',six:['מטוס עם פס אדום','מסוע מזוודות','שלט עם ציור של מטוס','מכונה של חטיפים','דגל ישראל','מישהו ישן בשדה','שער עם מספר','ענן בצורה מצחיקה'],ten:['שלט Mietwagenrückgabe (החזרת רכב)','מספר השער שלנו','לוח ההמראות עם הטיסה שלנו','כמה דקות עד הבידוק?','מטוס של חברה שלא הכרנו','שלט Abflug (המראות)','שלט Ankunft (נחיתות)','מה השעה בישראל עכשיו?']},
 words:[['Abflug','*אַבּ*-פְלוּג','המראה','יד ממריאה'],['Flugsteig','*פְלוּג*-שְׁטַייג','שער עלייה','פותחים שער'],['Pass','*פַּאס*','דרכון','מראים דרכון'],['Zuhause','צוּ-*הָאוּ*-זֶה','בבית','גג עם הידיים'],['Tschüss','*צִ׳יוּס*','ביי','נפנוף'],['Erinnerung','אֶר-*אִי*-נֶה-רוּנְג','זיכרון','אצבע על הראש'],['Danke','*דַאנְ*-קֶה','תודה','יד על הלב'],['Auf Wiedersehen','אָאוּף *וִוי*-דֶר-זֵה-אֶן','להתראות','נפנוף ארוך']],
 talk:{name:'אני רואה משהו ש...',how:'אחד בוחר משהו שרואים בשדה ואומר "אני רואה משהו שמתחיל באות..." – וכולם מנחשים.',six:'אפשר לתת רמז בצבע במקום באות.',ten:'האות היא של המילה בגרמנית!',ex:['אני רואה משהו כחול...','אני רואה משהו שמתחיל ב-F (Flugzeug)']},
@@ -673,7 +676,7 @@ memory:[['plane','Flugzeug','מטוס'],['suitcase','Koffer','מזוודה'],['c
 phrases:[['Wo ist die Mietwagenrückgabe?','*וֹו* אִיסְט דִי *מִיט*-וָוא-גֶן-רִיק-גָא-בֶּה','איפה החזרת הרכב השכור?','בחניון'],['Wo ist Gate B12?','*וֹו* אִיסְט *גֵייט* בֵּה *צְוֶועלְף*','איפה שער B12?','בטרמינל'],['Ist der Flug pünktlich?','אִיסְט דֶר *פְלוּג* *פִּינְקְט*-לִיךְ','הטיסה בזמן?','בדלפק'],['Vielen Dank für alles!','*פִי*-לֶן *דַאנְק* פִיוּר *אַ*-לֶס','תודה רבה על הכל!','לצוות'],['Auf Wiedersehen, München!','אָאוּף *וִוי*-דֶר-זֵה-אֶן, *מִינְ*-כֶן','להתראות, מינכן!','בהמראה']]}
 };
 const DD=d=>DAILY[d.date]||DAILY['24.12'];
-const DMETA=d=>{const D=DD(d);const L0=[{k:'spot',n:'תצפית בדרך',icon:'g_eye',tags:['all']},{k:'words',n:'כרטיסיות גרמנית',icon:'g_cards',tags:['all']},{k:'talk',n:D.talk?.name,icon:'g_talk',tags:['all']},{k:'imagine',n:'אתגר דמיון',icon:'g_pencil',tags:['6','10']},{k:'share',n:D.share?.type,icon:'g_heart',tags:['all']},{k:'wyr',n:'מה הייתם מעדיפים?',icon:'g_wyr',tags:['6','10']},{k:'color',n:'צביעה לפי קוד',icon:'g_palette',tags:['6','10']},{k:'memory',n:'משחק זיכרון',icon:'g_memory',tags:['6','10']},{k:'phrases',n:'מדברים גרמנית',icon:'g_de',tags:['10','all']}].map((m,i)=>({...m,i:i+1,n:(D.names&&D.names[m.k])||m.n}));return L0.filter(m=>D[m.k])};
+const DMETA=d=>{const D=DD(d);const L0=[{k:'spot',n:'תצפית בדרך',icon:'g_eye',tags:['all']},{k:'words',n:'כרטיסיות גרמנית',icon:'g_cards',tags:['all']},{k:'talk',n:D.talk?.name,icon:'g_talk',tags:['all']},{k:'share',n:D.share?.type,icon:'g_heart',tags:['all']},{k:'wyr',n:'מה הייתם מעדיפים?',icon:'g_wyr',tags:['6','10']},{k:'color',n:'צביעה לפי קוד',icon:'g_palette',tags:['6','10']},{k:'memory',n:'משחק זיכרון',icon:'g_memory',tags:['6','10']},{k:'phrases',n:'מדברים גרמנית',icon:'g_de',tags:['10','all']}].map(m=>({...m,n:(D.names&&D.names[m.k])||m.n})).concat((D.more||[]).map(x=>({k:'more:'+x.id,n:x.name,icon:'g_talk',tags:['all']})));return L0.filter(m=>m.k.startsWith('more:')||D[m.k]).map((m,i)=>({...m,i:i+1}))};
 const TAGN={all:'לכל המשפחה','6':'לגיל 6','10':'לגיל 10'};
 const AGEF=[['all','הכל'],['6','לגיל 6'],['10','לגיל 10'],['fam','לכל המשפחה']];
 const ageMatch=(tags,f)=>f==='all'?true:f==='fam'?tags.includes('all'):tags.includes(f)||tags.includes('all');
@@ -851,7 +854,7 @@ function migrate(t){if((t.v||1)<2){t.days.forEach(d=>{const m=MAPS[d.date];if(m)
 if((t.v||1)<3){t.days.forEach(d=>{applyInfo3(d);applyTasks3(d)});t.hotels.forEach(x=>{x.checkin=x.checkin||'';x.checkout=x.checkout||'';x.booking=x.booking||''});const nv=t.hotels.find(x=>x.id==='h1');if(nv&&!nv.checkout)nv.checkout='12:00';t.v=3}
 if((t.v||1)<4){applyItin4(t);t.v=4}if(t.v<5){addDay0(t);t.v=5}if(t.v<6){const cv=v=>{const a=Math.abs(+v||0);if(!a)return 0;const r=Math.min(3,Math.max(1,Math.round(a/10)));return v<0?-r:r};t.days.forEach(d=>d.tasks.forEach(x=>{x.pts=cv(x.pts)||1}));t.scores.forEach(x=>{x.pts=cv(x.pts)});t.v=6}
 /* v7: the prep day's tips hold the full family packing list (only where mom has not edited them) */
-if(t.v<7){const d0=t.days.find(x=>x.date==='11.12');if(d0){d0.info=d0.info||{};const tp=d0.info.tips;if(!tp||!tp.body||tp.body==='להכין שכבות ביגוד חם, בגדי ים לטרמה, נעליים נוחות, ורשימת בדיקה אחרונה לדרכונים, אישורים ומטענים.')d0.info.tips=JSON.parse(JSON.stringify(PACK0))}t.v=7}t.pre=t.pre||{};t.dg=t.dg||{};t.photos=t.photos||[];t.prog=t.prog||{};t.colors=t.colors||{};t.bingo=t.bingo||{}}
+if(t.v<7){const d0=t.days.find(x=>x.date==='11.12');if(d0){d0.info=d0.info||{};const tp=d0.info.tips;if(!tp||!tp.body||tp.body==='להכין שכבות ביגוד חם, בגדי ים לטרמה, נעליים נוחות, ורשימת בדיקה אחרונה לדרכונים, אישורים ומטענים.')d0.info.tips=JSON.parse(JSON.stringify(PACK0))}t.v=7}if(t.v<8){t.days.forEach(d=>{d.games=(d.games||[]).filter(g=>g.key!=='imagine')});t.v=8}t.pre=t.pre||{};t.dg=t.dg||{};t.photos=t.photos||[];t.prog=t.prog||{};t.colors=t.colors||{};t.bingo=t.bingo||{}}
 
 /* ---------- text to speech ---------- */
 const TTS={ok:typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined',voice:null};
@@ -966,7 +969,13 @@ const dow=d=>DOW[dateOf(d).getDay()];
 const dowL=d=>DOWL[dateOf(d).getDay()];
 const total=pid=>trip().scores.filter(s=>s.pid===pid).reduce((a,s)=>a+s.pts,0)+(+(trip().pre||{})[pid]||0);
 const ui={screen:'home',day:0,drawer:null,menu:false,flash:null,agef:null,phK:6,phD:2,phS:'abc',phFile:null,phName:'',phDraft:null,phAns:false,phBusy:false,adm:{tab:'tasks',day:0,edit:null,cat:'transport',confirm:null},undo:null};
-{const now=new Date();now.setHours(0,0,0,0);const i=trip().days.findIndex(d=>dateOf(d).getTime()===now.getTime());if(i>=0)ui.day=i}
+const LSUI=LS+'-ui';const todayIdx=()=>{const now=new Date();now.setHours(0,0,0,0);return trip().days.findIndex(d=>dateOf(d).getTime()===now.getTime())};ui.seen=new Date().toDateString();
+{const ti=todayIdx();let R0=null;try{R0=JSON.parse(localStorage.getItem(LSUI)||'null')}catch(e){}const mine=R0&&R0.trip===S.active;
+if(mine&&R0.date===ui.seen){ui.day=Math.min(R0.day||0,trip().days.length-1);ui.screen=R0.screen&&R0.screen!=='game'?R0.screen:'home';ui.restore={scroll:R0.scroll||0,game:R0.game||null,gscroll:R0.gscroll||0}}else if(ti>=0)ui.day=ti;else if(mine)ui.day=Math.min(R0.day||0,trip().days.length-1)}
+function saveUI(){if(ui.restore)return;try{const g=ui.screen==='game';localStorage.setItem(LSUI,JSON.stringify({date:new Date().toDateString(),trip:S.active,day:ui.day,screen:g?(ui.prevScreen||'home'):ui.screen,scroll:Math.round(g?(ui.prevScroll||0):scrollY),game:g&&GM&&GM.g.daily?GM.g.daily:null,gscroll:g?Math.round(scrollY):0}))}catch(e){}}
+let suiT;addEventListener('scroll',()=>{clearTimeout(suiT);suiT=setTimeout(saveUI,250)},{passive:true});addEventListener('pagehide',saveUI);
+function checkNewDay(){const d=new Date().toDateString();if(d===ui.seen)return;ui.seen=d;const ti=todayIdx();if(ti>=0&&ti!==ui.day){GM=null;ui.drawer=null;ui.screen='home';ui.day=ti;render();scrollTo(0,0);requestAnimationFrame(scrollActiveDay)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveUI();else checkNewDay()});setInterval(checkNewDay,60000);
 const curDay=()=>trip().days[Math.min(ui.day,trip().days.length-1)];
 const hotel=id=>trip().hotels.find(h=>h.id===id);
 
@@ -1109,7 +1118,7 @@ const sb0=$('#dbody'),sbKey=ui.drawer?ui.drawer.mode+(ui.drawer.cat||'')+(GM?GM.
 if(ui.screen==='game'&&!GM)ui.screen='home';
 const scr={game:gameScreen,home:homeScreen,schedule:scheduleScreen,info:infoScreen,points:pointsScreen,admin:adminScreen}[ui.screen]||homeScreen;
 $('#app').innerHTML=(ui.flash?`<div class="flash" role="status">${esc(ui.flash)}</div>`:'')+scr()+`<nav class="nav"><div>${NAV.map(([k,n,i])=>`<button class="${(ui.screen==='game'?ui.prevScreen:ui.screen)===k?'on':''}" data-a="nav" data-s="${k}">${ic(i)}${n}</button>`).join('')}</div></nav>`;
-$('#ov').innerHTML=drawer()+menu();$('#app').classList.toggle('dopen',!!ui.drawer);if(GM&&ui.screen==='game')renderGame();if(ui.drawer)ui.drawer.anim=false;const sb1=$('#dbody');if(sb1){sb1.dataset.k=sbKey;sb1.scrollTop=sbTop}if($('#phPrev')&&ui.phDraft)drawPhoto($('#phPrev'),ui.phDraft,ui.phAns?'answer':'play');
+$('#ov').innerHTML=drawer()+menu();$('#app').classList.toggle('dopen',!!ui.drawer);saveUI();if(GM&&ui.screen==='game')renderGame();if(ui.drawer)ui.drawer.anim=false;const sb1=$('#dbody');if(sb1){sb1.dataset.k=sbKey;sb1.scrollTop=sbTop}if($('#phPrev')&&ui.phDraft)drawPhoto($('#phPrev'),ui.phDraft,ui.phAns?'answer':'play');
 $$('[data-keep]').forEach(e=>{if(keep[e.id]!=null)e.scrollLeft=keep[e.id];e.addEventListener('scroll',()=>dots(e),{passive:true});dots(e)});
 setupHandle();}
 function dots(tr){const dd=$(`[data-dots="${tr.id}"]`);if(!dd)return;const pages=Math.max(1,Math.ceil(tr.scrollWidth/tr.clientWidth-.05));const max=tr.scrollWidth-tr.clientWidth;const cur=max>0?Math.round(Math.abs(tr.scrollLeft)/max*(pages-1)):0;dd.innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<i class="${i===cur?'on':''}"></i>`).join(''):''}
@@ -1245,7 +1254,7 @@ else if(k==='words'){const W=D.words,w=W[s.i%W.length];b=`<p class="gnote">מי�
 <div class="fcw"><button class="fc ${s.flip?'back':''}" data-g="d-flip">${s.flip?`<big style="direction:rtl">${esc(w[2])}</big><span class="ph">${phon(w[1])}</span><span class="mv">תנועה: ${esc(w[3])}</span>`:`<big lang="de">${esc(w[0])}</big><span class="ph">${phon(w[1])}</span>`}</button><span class="fcsay">${sayBtn(w[0])}${sayBtn(w[0],1)}</span></div>
 <div class="acts center"><button class="btn ghost" data-g="d-prev" ${s.i?'':'disabled'}>הקודמת</button><button class="btn" data-g="d-next" ${s.i<W.length-1?'':'disabled'}>הבאה</button></div><p class="ttsnote" id="ttsnote" role="status">${TTS.ok?'':'ההקראה לא נתמכת במכשיר הזה – קראו לפי התעתיק.'}</p>
 <div class="wlist"><h4>כל המילים של היום</h4>${W.map(x=>`<div class="wrow">${sayBtn(x[0])}<b lang="de" dir="ltr">${esc(x[0])}</b><span class="ph">${phon(x[1])}</span><span>${esc(x[2])}</span></div>`).join('')}<p class="gnote small">ההברה המודגשת היא ההברה שמדגישים בדיבור.</p></div>`}
-else if(k==='talk'){const T=D.talk,who=[...ps.map(p=>p.name),'אמא'];b=`<div class="howto"><h3>${esc(T.name)}</h3><p>${esc(T.how)}</p></div>${ps.map(p=>`<div class="var">${vh(p)}<p>${esc(p.age>=10?T.ten:T.six)}</p></div>`).join('')}${T.ex?.length?`<div class="var"><b>לדוגמה</b><ul>${T.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<div class="turn"><span>התור של: <b>${esc(who[s.turn%who.length])}</b></span><button class="btn sm" data-g="turn">התור הבא</button></div>`}
+else if(k==='talk'||k.startsWith('more:')){const T=k==='talk'?D.talk:(D.more||[]).find(x=>'more:'+x.id===k),who=[...ps.map(p=>p.name),'אמא'];b=`<div class="howto"><h3>${esc(T.name)}</h3><p>${esc(T.how)}</p></div>${ps.map(p=>`<div class="var">${vh(p)}<p>${esc(p.age>=10?T.ten:T.six)}</p></div>`).join('')}${T.ex?.length?`<div class="var"><b>לדוגמה</b><ul>${T.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<div class="turn"><span>התור של: <b>${esc(who[s.turn%who.length])}</b></span><button class="btn sm" data-g="turn">התור הבא</button></div>`}
 else if(k==='imagine'){b=ps.map(p=>`<div class="var">${vh(p)}<p class="big2">${esc(p.age>=10?D.imagine.ten:D.imagine.six)}</p></div>`).join('')+`<button class="btn ghost wide" data-g="canvas">${s.canvas?'סגירת לוח הציור':'פתיחת לוח ציור'}</button>${s.canvas?`<canvas id="cv"></canvas><div class="pal">${PALETTE.slice(0,11).concat('#1f1b4d').map(c=>`<button class="${c===(s.col||'#2563eb')?'on':''}" style="background:${c}" data-g="pen" data-c="${c}" aria-label="צבע"></button>`).join('')}</div><button class="btn ghost" data-g="cvclear">דף חדש</button>`:''}`}
 else if(k==='share'){const SH=D.share,n=SH.prompts.length,pr=SH.prompts[s.pi%n];b=`<div class="howto"><h3>${esc(SH.type)}</h3><p>${esc(SHARE_HOW[SH.kind])}</p></div><div class="qq">${esc(pr)}${SH.kind==='tofes'?'?':''}</div>
 ${s.res?`<p class="res">${esc(s.res)}</p><div class="acts center"><button class="btn" data-g="sh-next">${s.pi<n-1?'למשפט הבא':'מתחילים מההתחלה'}</button></div>`:`<div class="acts center">${SH.kind==='tofes'?`<button class="btn" data-g="sh-ans" data-v="תופס">תופס!</button><button class="btn" data-g="sh-ans" data-v="לא תופס">לא תופס</button>`:`<button class="btn" data-g="sh-ans" data-v="">ענינו</button>`}<button class="btn ghost" data-g="sh-pass">פס</button></div>`}
@@ -1262,6 +1271,7 @@ else if(k==='memory'){if(!s.mem)s.mem=buildMem(D,s.lvl);const M=s.mem;b=`<div cl
 ${M.won?`<div class="win"><h3>מצאתם הכל ב-${M.moves} ניסיונות!</h3><div class="wlist">${D.memory.map(m=>`<div class="wrow">${sayBtn(m[1])}<b lang="de" dir="ltr">${esc(m[1])}</b><span>${esc(m[2])}</span></div>`).join('')}</div><button class="btn wide" data-g="mnew">עוד סיבוב</button></div>`:''}<p class="ttsnote" id="ttsnote" role="status"></p>`}
 else if(k==='phrases'){b=`<p class="gnote">ביטויים שימושיים להיום. מקישים על הרמקול, ואז אומרים את המשפט בעצמנו.</p><p class="ttsnote" id="ttsnote" role="status">${TTS.ok?'':'ההקראה לא נתמכת במכשיר הזה – קראו לפי התעתיק.'}</p>${D.phrases.map(p=>`<div class="phr"><span class="where">${esc(p[3])}</span><div class="pde"><b lang="de" dir="ltr">${esc(p[0])}</b><span class="says">${sayBtn(p[0])}${sayBtn(p[0],1)}</span></div><div class="ph">${phon(p[1])}</div><div class="phe">${esc(p[2])}</div></div>`).join('')}`}
 const played=!!st.played[k];
+if(k==='wyr')return b+`<div class="playbar"><p class="gnote">כל בחירה שווה נקודה אחת לילד/ה שבחר/ה (פעם ביום).</p>${s.msg?`<p class="res">${esc(s.msg)}</p>`:''}</div>`;
 return b+`<div class="playbar"><button class="btn wide ${played?'ghost':''}" data-g="played">${played?'✓ שיחקנו היום (הקשה לביטול)':`סימון: שיחקנו היום (+1 ל${esc(names(ps))})`}</button>${s.msg?`<p class="res">${esc(s.msg)}</p>`:''}</div>`}
 
 function afterDaily(){if(!GM||!GM.g.daily)return;const s=GM.s;if(GM.g.daily!=='color')return;const d=curDay(),D=DD(d),st=dgState(d);
@@ -1280,7 +1290,7 @@ case 'canvas':s.canvas=!s.canvas;return true;
 case 'sh-ans':s.ans++;s.res=el.dataset.v?`${el.dataset.v}! עכשיו כל אחד מסביר למה – ומקשיבים עד הסוף.`:'מעולה! מקשיבים עד הסוף, בלי לתקן ובלי לשפוט.';return true;
 case 'sh-pass':s.pass++;s.res='פס זה בסדר גמור. ממשיכים הלאה.';return true;
 case 'sh-next':s.pi=(s.pi+1)%D.share.prompts.length;s.res=null;return true;
-case 'wy2':st.wyr[el.dataset.k]=+el.dataset.i;save();return true;
+case 'wy2':{st.wyr[el.dataset.k]=+el.dataset.i;const pid=el.dataset.k.split(':')[0],ref=g.id+':'+pid,t=trip();if(P(pid)&&!t.scores.some(x=>x.ref===ref)){addScore(pid,'game',ref,1,'מה הייתם מעדיפים?',d.id);const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);s.msg=`+1 ל${P(pid).name}! עכשיו לספר לכולם למה.`}if(players().every(p=>st.wyr[p.id+(p.age>=10?':t':':s')]!=null))st.played.wyr=true;save();return true}
 case 'code':s.code=el.dataset.v;s.chk=null;return true;
 case 'ck':s.sel=el.dataset.c;return true;
 case 'photo':s.photo=el.dataset.id||null;s.sel=null;s.chk=null;return true;
@@ -1442,7 +1452,7 @@ window.TripApp={get S(){return S},
 replace(trips){S.trips=trips;if(!S.trips.some(t=>t.id===S.active))S.active=S.trips[0].id;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(busyEl()){pendR=true;return}render()},
 refresh(){if(ui.screen==='admin'&&ui.adm&&ui.adm.tab==='sync'&&!busyEl())render()}};
 document.addEventListener('focusout',()=>{if(pendR)setTimeout(()=>{if(pendR&&!busyEl()){pendR=false;render()}},0)});
-render();requestAnimationFrame(scrollActiveDay);
+render();requestAnimationFrame(()=>{scrollActiveDay();const r=ui.restore;ui.restore=null;if(!r)return saveUI();if(r.game&&DMETA(curDay()).some(m=>m.k===r.game)){const ps=r.scroll;openDaily(r.game);ui.prevScroll=ps;requestAnimationFrame(()=>{scrollTo(0,r.gscroll);saveUI()})}else{scrollTo(0,r.scroll);saveUI()}});
 }
 </script>
 <script>
