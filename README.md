@@ -2,7 +2,7 @@
 
 # 🧳 הטיול שלנו · Our Trip
 
-**An interactive, offline-first family travel companion for a winter trip to Munich, Salzburg & the Bavarian Alps**
+**An interactive, offline-first family travel companion for a winter trip to Munich & the Bavarian Alps**
 
 Hebrew-first (RTL) · phone & tablet · offline-first PWA · family sync across devices
 
@@ -86,7 +86,7 @@ This project was run like a small product:
 
 1. **Spec first.** A detailed Hebrew product spec defined users, permissions, offline requirements, a 10-entity data model and a field-by-field map of every screen area.
 2. **Iterative build with an AI pair-programmer.** The code was written with [Claude](https://claude.ai) (Anthropic) in short feedback loops. Each round I reviewed the running app on my phone and gave product direction – e.g. replacing pop-ups with drawers, moving the child selector into the tasks header, opening games full-screen for kids, rescaling points so a 6-year-old can count them.
-3. **Content design.** Day-specific tasks and games for two ages, real logistics (opening hours, holiday closures, toll vignettes, routes), and a mid-project route change (adding Salzburg) propagated through content, hotels, tasks and games.
+3. **Content design.** Day-specific tasks and games for two ages, real logistics (opening hours, holiday closures, toll vignettes, routes), and a mid-project route change (adding Salzburg, later swapped for the Zugspitze) propagated through content, hotels, tasks and games.
 4. **QA.** An external code review was triaged (what's real vs. what's an artefact of the hosting environment), followed by CSS de-duplication and fallback-font overflow testing.
 5. **Living documentation.** The spec and content appendix use stable section IDs and a changelog, so future changes are made section-by-section instead of rewriting the document.
 
@@ -114,7 +114,7 @@ our-trip-munich/
 
 ## בעברית בקצרה
 
-**"הטיול שלנו"** היא אפליקציה משפחתית לטיול חורף במינכן, בזלצבורג ובאלפים הבוואריים, לאמא ולשני ילדים בגילאי 10 ו-6.
+**"הטיול שלנו"** היא אפליקציה משפחתית לטיול חורף במינכן ובאלפים הבוואריים, לאמא ולשני ילדים בגילאי 10 ו-6.
 
 - **לכל יום:** לו״ז, 20 משימות שצוברות נקודות (עם חלק נפרד לכל ילד), 9 משחקים שמותאמים ליום ולגיל, ומידע תפעולי עם ניווט בלחיצה.
 - **גרמנית:** כרטיסיות וביטויים עם השמעה ותעתיק עברי.
